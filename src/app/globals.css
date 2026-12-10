@@ -1939,3 +1939,15 @@ button, a, summary, [role="button"] { -webkit-touch-callout: none; }
   .recipe__n { width: 34px; height: 34px; border-radius: 12px; font-size: 15px; }
   .recipe__steps li p { font-size: 15.5px; padding-top: 5px; }
 }
+
+/* ---------- Ficha de negocio detallada ---------- */
+.bhigh { margin-top: 8px; padding: clamp(20px, 3vw, 28px); border-radius: 26px; background: linear-gradient(160deg, #f6eedd, #fbf8f1); }
+.bhigh h3 { font-family: var(--f-display); font-size: 19px; font-weight: 800; margin-bottom: 14px; }
+.bhigh ul { display: grid; gap: 10px; }
+.bhigh li { position: relative; padding-left: 26px; font-size: 16px; line-height: 1.45; }
+.bhigh li::before { content: ""; position: absolute; left: 4px; top: 0.5em; width: 10px; height: 10px; border-radius: 4px; background: var(--hoja); }
+.info__link { display: inline-block; margin-top: 8px; font-size: 13.5px; font-weight: 700; color: var(--selva); }
+.bclaim { background: linear-gradient(150deg, rgba(230, 138, 69, 0.14), rgba(251, 248, 241, 0.7)); }
+.bclaim p { font-size: 14px; line-height: 1.5; color: var(--carbon); margin-top: 4px; }
+.bclaim__btn { display: inline-flex; margin-top: 12px; height: 38px; align-items: center; padding: 0 16px; border-radius: 999px; background: var(--carbon); color: var(--arena); font-size: 13.5px; font-weight: 700; }
+@media (max-width: 860px) { .detail { grid-template-columns: 1fr; } }

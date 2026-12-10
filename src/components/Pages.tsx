@@ -273,7 +273,8 @@ export function BrandCard({ b, lang, t }: { b: Item; lang: "es" | "en"; t: Dict 
           <div className="biz__meta">
             {b.hours && <span className="tag tag--green">● {b.hours as string}</span>}
             {b.english && <span className="tag">EN · {t.directory.english}</span>}
-            {b.verified && <span className="tag tag--sol">✓ {t.pages.verified}</span>}
+            {b.verified && !b.source && <span className="tag tag--sol">✓ {t.pages.verified}</span>}
+            <VerifiedTag item={b} />
           </div>
           <span className="biz__more">{t.directory.see} <span aria-hidden>↗</span></span>
         </div>
@@ -285,26 +286,56 @@ export function BrandCard({ b, lang, t }: { b: Item; lang: "es" | "en"; t: Dict 
 /* ---------- Ficha de una marca (su mini página web) ---------- */
 export function BrandDetail({ b, related }: { b: Item; related: Item[] }) {
   const { t, lang } = useLang();
+  const d = t.directory;
   const cat = businessCategories.find((c) => c.value === b.category)?.label ?? "";
   const wa = String(b.whatsapp || "").replace(/\D/g, "");
+  const body = tr(b, "body", lang).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  const highs = lines(tr(b, "highlights", lang));
+  const maps =
+    b.lat && b.lng
+      ? `https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}`
+      : b.address
+        ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${b.name}, ${b.address}, Pucallpa`)}`
+        : "";
   return (
     <>
       <PageHero img={imageSrc(b.image)} kicker={cat} title={b.name as string} lead={tr(b, "summary", lang)}>
         {wa && <Btn href={`https://wa.me/${wa}`} variant="achiote" arrow>{t.pages.contact}</Btn>}
-        {b.website && <Btn href={b.website as string} variant="glass">{t.pages.website}</Btn>}
-        <Btn href="/marcas" variant="glass">{`← ${t.pages.back}`}</Btn>
+        {maps && <Btn href={maps} external variant={wa ? "glass" : "achiote"} arrow={!wa}>{d.directions}</Btn>}
+        {b.website && <Btn href={b.website as string} external variant="glass">{t.pages.website}</Btn>}
       </PageHero>
-      <section className="section container detail">
-        <div>
-          <Reveal><p className="detail__text">{tr(b, "summary", lang)}</p></Reveal>
+      <section className="section container">
+        <Link href="/marcas" className="back">← {t.pages.back}</Link>
+        <div className="detail">
+          <div className="detail__main">
+            <Reveal><p className="detail__text">{tr(b, "summary", lang)}</p></Reveal>
+            {body.map((p, i) => (
+              <Reveal key={i} delay={0.05 * i}><p className="detail__para">{p}</p></Reveal>
+            ))}
+            {highs.length > 0 && (
+              <Reveal className="bhigh">
+                <h3>{d.highlights}</h3>
+                <ul>{highs.map((h, i) => <li key={i}>{h}</li>)}</ul>
+              </Reveal>
+            )}
+          </div>
+          <aside className="detail__side">
+            {b.address && <Reveal className="info"><span>{t.pages.address}</span><b>{b.address as string}</b>{maps && <a className="info__link" href={maps} target="_blank" rel="noreferrer">{d.directions} ↗</a>}</Reveal>}
+            {b.hours && <Reveal className="info" delay={0.05}><span>{t.pages.hours}</span><b>{b.hours as string}</b></Reveal>}
+            {b.english && <Reveal className="info" delay={0.1}><span>Idiomas</span><b>Español · English</b></Reveal>}
+            <Reveal delay={0.12}><VerifiedBox item={b} /></Reveal>
+            {b.verified && !b.source && <Reveal className="info info--tip" delay={0.15}><span>{t.pages.verified}</span><b>✓ Vive Pucallpa</b></Reveal>}
+            {b.listed && (
+              <Reveal className="info bclaim" delay={0.18}>
+                <span>{d.listedTitle}</span>
+                <p>{d.listedText}</p>
+                <Link href="/empresas" className="bclaim__btn">{d.claim} →</Link>
+              </Reveal>
+            )}
+          </aside>
         </div>
-        <aside className="detail__side">
-          {b.address && <Reveal className="info"><span>{t.pages.address}</span><b>{b.address as string}</b></Reveal>}
-          {b.hours && <Reveal className="info" delay={0.05}><span>{t.pages.hours}</span><b>{b.hours as string}</b></Reveal>}
-          {b.english && <Reveal className="info" delay={0.1}><span>Idiomas</span><b>Español · English</b></Reveal>}
-          {b.verified && <Reveal className="info info--tip" delay={0.15}><span>{t.pages.verified}</span><b>✓ Vive Pucallpa</b></Reveal>}
-        </aside>
       </section>
+      <PhotoStrip item={b} />
       {related.length > 0 && (
         <section className="section container" style={{ paddingTop: 0 }}>
           <Reveal><h2 className="h3" style={{ marginBottom: 28 }}>{t.pages.related}</h2></Reveal>
