@@ -66,7 +66,8 @@ async function load(): Promise<DB> {
     } catch (e) {
       if ((e as { name?: string }).name !== "NoSuchKey") throw e;
       const db = seed(); // primera vez: crea los datos iniciales en el bucket
-      await persist(db);
+      // Si el token no puede escribir, el sitio igual se muestra con los datos iniciales.
+      await persist(db).catch((err) => console.error("[db] No se pudieron guardar los datos iniciales en R2:", (err as Error).name));
       return db;
     }
   }
