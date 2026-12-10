@@ -7,7 +7,7 @@ import { useLang } from "./Providers";
 import { Logo } from "./Logo";
 import Btn from "./Btn";
 import { ease } from "./Reveal";
-import InstallApp from "./InstallApp";
+import InstallApp, { InstallBanner } from "./InstallApp";
 
 /** Hora local de Pucallpa (UTC−5), viva. */
 function PucallpaClock({ lang }: { lang: "es" | "en" }) {
@@ -44,6 +44,7 @@ export default function Footer() {
 
   return (
     <footer className="foot" ref={ref}>
+      <InstallBanner storageKey="vp-install-later" icon="/icons/vive-192.png" text={t.installBanner} />
       {/* El río: olas que se mueven solas y con el scroll */}
       <motion.div className="foot__river" style={{ x: waveX }} aria-hidden>
         <svg viewBox="0 0 2880 120" preserveAspectRatio="none">

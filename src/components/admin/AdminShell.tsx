@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { Symbol } from "../Logo";
 import { logout } from "@/app/devpucallpa/actions";
-import { useInstall } from "../InstallApp";
+import { InstallBanner, useInstall } from "../InstallApp";
 
 type Item = { href: string; label: string; icon: LucideIcon; badge?: number };
 
@@ -142,6 +142,19 @@ export default function AdminShell({ children, pending, counts }: { children: Re
           <div className="vpa__inner">{children}</div>
         </main>
 
+        <InstallBanner
+          storageKey="vp-dev-install-later"
+          icon="/icons/dev-192.png"
+          tone="dark"
+          text={{
+            title: "Instala VP Dev",
+            text: "El panel como app aparte: ábrelo directo desde tu escritorio o celular.",
+            cta: "Instalar",
+            later: "Ahora no",
+            iosText: "Toca Compartir y luego «Añadir a pantalla de inicio».",
+            iosOk: "Entendido",
+          }}
+        />
         <MobileNav items={all} activeHref={active?.href} dark={dark} onToggleTheme={() => setDark(!dark)} />
       </div>
     </div>

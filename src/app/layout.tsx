@@ -27,6 +27,14 @@ export const viewport: Viewport = { themeColor: "#174C3C" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
+      <head>
+        {/* Atrapa el aviso «se puede instalar» apenas llega, antes de que cargue React. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__vpInstall=e;});",
+          }}
+        />
+      </head>
       <body suppressHydrationWarning>
         <Providers>{children}</Providers>
       </body>

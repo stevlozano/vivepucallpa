@@ -4,6 +4,14 @@
 export type Lang = "es" | "en";
 
 const es = {
+  installBanner: {
+    title: "Instala Vive Pucallpa",
+    text: "Ábrela desde tu pantalla de inicio, más rápida y aunque no tengas señal.",
+    cta: "Instalar",
+    later: "Ahora no",
+    iosText: "Toca Compartir y luego «Añadir a pantalla de inicio».",
+    iosOk: "Entendido",
+  },
   news: {
     nav: "Noticias",
     kicker: "Noticias",
@@ -238,6 +246,14 @@ const es = {
 export type Dict = typeof es;
 
 const en: Dict = {
+  installBanner: {
+    title: "Install Vive Pucallpa",
+    text: "Open it from your home screen, faster and even without signal.",
+    cta: "Install",
+    later: "Not now",
+    iosText: "Tap Share, then «Add to Home Screen».",
+    iosOk: "Got it",
+  },
   news: {
     nav: "News",
     kicker: "News",
