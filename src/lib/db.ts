@@ -34,9 +34,15 @@ type DB = Record<ResourceKey, Item[]> & { cuentas: Account[] };
 
 const FILE = path.join(process.cwd(), "data", "db.json");
 
-const pg = process.env.DATABASE_URL
+/** La conexión de Neon. Vercel puede guardarla con prefijo (p. ej. VIVEPUCALLPA_DB_DATABASE_URL). */
+const DB_URL =
+  process.env.DATABASE_URL ||
+  Object.entries(process.env).find(([k, v]) => k.endsWith("_DATABASE_URL") && v)?.[1] ||
+  process.env.POSTGRES_URL;
+
+const pg = DB_URL
   ? (() => {
-      const sql = neon(process.env.DATABASE_URL);
+      const sql = neon(DB_URL);
       return pgStore((text, params) => sql.query(text, params ?? []) as Promise<Record<string, unknown>[]>, () => load(), (t) => slugify(t), () => randomUUID());
     })()
   : null;
