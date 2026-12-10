@@ -2,9 +2,10 @@
 // El servidor nunca recibe el archivo: solo revisa quién sube, el tipo y el peso, y firma.
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
-import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { isAdmin } from "@/lib/auth";
+import { r2 } from "@/lib/r2";
 
 const TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 const MAX = 8 * 1024 * 1024; // 8 MB
@@ -23,11 +24,7 @@ export async function POST(req: Request) {
   if (!body.size || body.size > MAX) return NextResponse.json({ error: "Máximo 8 MB por foto" }, { status: 400 });
 
   const key = `uploads/admin/${randomUUID()}.${ext}`;
-  const s3 = new S3Client({
-    region: "auto",
-    endpoint: `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
-    credentials: { accessKeyId: R2_ACCESS_KEY_ID, secretAccessKey: R2_SECRET_ACCESS_KEY },
-  });
+  const s3 = r2()!;
   const url = await getSignedUrl(
     s3,
     new PutObjectCommand({ Bucket: R2_BUCKET, Key: key, ContentType: body.contentType, ContentLength: body.size }),

@@ -1,11 +1,13 @@
 // Almacén de datos de Vive Pucallpa (solo servidor).
-// Por ahora guarda todo en data/db.json: sirve en tu computadora y en un servidor con disco propio.
-// En Vercel el disco no persiste: cambia estas funciones por una base de datos (Postgres, Turso…)
-// sin tocar el resto del sitio, porque todo pasa por list/get/save/remove.
+// - Con R2_DATA_BUCKET definido (producción / Vercel): guarda db.json en ese bucket PRIVADO de Cloudflare R2.
+// - Sin él (tu computadora): guarda en data/db.json.
+// Todo el sitio pasa por list/get/save/remove, así que cambiar a una base de datos más adelante no toca nada más.
 
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
+import { GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
+import { r2 } from "./r2";
 import type { Item, ResourceKey } from "./schema";
 import { slugify } from "./schema";
 
@@ -48,17 +50,42 @@ function seed(): DB {
   };
 }
 
+const DATA_KEY = "vivepucallpa/db.json";
+const remote = () => {
+  const bucket = process.env.R2_DATA_BUCKET;
+  const s3 = r2();
+  return bucket && s3 ? { bucket, s3 } : null;
+};
+
 async function load(): Promise<DB> {
+  const r = remote();
+  if (r) {
+    try {
+      const res = await r.s3.send(new GetObjectCommand({ Bucket: r.bucket, Key: DATA_KEY }));
+      return JSON.parse(await res.Body!.transformToString("utf-8")) as DB;
+    } catch (e) {
+      if ((e as { name?: string }).name !== "NoSuchKey") throw e;
+      const db = seed(); // primera vez: crea los datos iniciales en el bucket
+      await persist(db);
+      return db;
+    }
+  }
   try {
     return JSON.parse(await fs.readFile(FILE, "utf8")) as DB;
   } catch {
     const db = seed();
-    await persist(db);
+    if (!process.env.VERCEL) await persist(db);
     return db;
   }
 }
 
 async function persist(db: DB) {
+  const r = remote();
+  if (r) {
+    await r.s3.send(new PutObjectCommand({ Bucket: r.bucket, Key: DATA_KEY, Body: JSON.stringify(db), ContentType: "application/json" }));
+    return;
+  }
+  if (process.env.VERCEL) throw new Error("Falta configurar R2_DATA_BUCKET: en Vercel los cambios no se pueden guardar en disco.");
   await fs.mkdir(path.dirname(FILE), { recursive: true });
   const tmp = FILE + ".tmp";
   await fs.writeFile(tmp, JSON.stringify(db, null, 2));
