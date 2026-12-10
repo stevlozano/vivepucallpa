@@ -1,5 +1,6 @@
 "use client";
 
+import { VerifiedBox, VerifiedTag } from "./Verified";
 import { useActionState, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -84,6 +85,7 @@ export function PlaceGrid({ items, title, kicker }: { items: Item[]; title?: str
                 <div className="pcard__shade" />
                 {it.location && <span className="pcard__n">{it.location as string}</span>}
                 <div className="pcard__body">
+                  <span className="pcard__v"><VerifiedTag item={it} tone="dark" /></span>
                   <h3>{it.name as string}</h3>
                   <motion.p className="clamp2" variants={{ rest: { opacity: 0.8, y: 0 }, hover: { opacity: 1, y: -4 } }} transition={{ duration: 0.6, ease }}>
                     {tr(it, "summary", lang)}
@@ -109,8 +111,19 @@ export function PlaceDetail({ item, related, backHref, backLabel }: { item: Item
         <Btn href={backHref} variant="glass">{`← ${t.pages.back}`}</Btn>
       </PageHero>
       <section className="section container detail">
-        <Reveal><p className="detail__text">{tr(item, "summary", lang)}</p></Reveal>
+        <div className="detail__main">
+          <Reveal><p className="detail__text">{tr(item, "summary", lang)}</p></Reveal>
+          {tr(item, "body", lang) &&
+            tr(item, "body", lang)
+              .split(/\n\s*\n/)
+              .map((p) => p.trim())
+              .filter(Boolean)
+              .map((p, i) => (
+                <Reveal key={i} delay={0.05 * i}><p className="detail__para">{p}</p></Reveal>
+              ))}
+        </div>
         <aside className="detail__side">
+          <Reveal><VerifiedBox item={item} /></Reveal>
           {item.location && (
             <Reveal className="info"><span>{t.pages.location}</span><b>{item.location as string}</b></Reveal>
           )}
@@ -253,7 +266,10 @@ export function EventsList({ items }: { items: Item[] }) {
                   <span>{d.small}</span>
                 </div>
                 <div className="evcard__main">
-                  {e.tag && <span className="evcard__tag">{e.tag as string}</span>}
+                  <span className="evcard__tags">
+                    {e.tag && <span className="evcard__tag">{e.tag as string}</span>}
+                    <VerifiedTag item={e} />
+                  </span>
                   <h3>{title}</h3>
                   <p className="evcard__meta">{[e.when, e.place].filter(Boolean).join(" · ")}</p>
                   {tr(e, "summary", lang) && <p className="evcard__sum">{tr(e, "summary", lang)}</p>}
@@ -324,6 +340,7 @@ export function EventDetail({ e, related, logged = false, saved = false }: { e: 
             <div className="info"><span>{ev.when}</span><b>{longDate || String(e.when ?? "")}</b>{longDate && e.when && <small>{String(e.when)}</small>}</div>
             {e.place && <div className="info"><span>{ev.where}</span><b>{String(e.place)}</b></div>}
             {tip && <div className="info info--tip"><span>{ev.tip}</span><b>{tip}</b></div>}
+            <VerifiedBox item={e} />
           </aside>
         </div>
       </section>

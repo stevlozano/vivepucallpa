@@ -1891,3 +1891,21 @@ button, a, summary, [role="button"] { -webkit-touch-callout: none; }
 .acc__notme { flex: none; align-self: flex-start; height: 32px; padding: 0 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--selva); background: rgba(23, 76, 60, 0.07); }
 .acc__notme:hover { background: rgba(23, 76, 60, 0.13); }
 @media (max-width: 480px) { .acc__hello { flex-wrap: wrap; } .acc__notme { margin-left: 66px; align-self: auto; } }
+
+/* ---------- Sello «Verificado» ---------- */
+.vtag { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 9px 0 7px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+.vtag--light { color: #1f6b4a; background: rgba(118, 168, 138, 0.22); }
+.vtag--dark { color: #10261d; background: rgba(214, 240, 222, 0.92); backdrop-filter: blur(6px); }
+.vtag svg { width: 12px; height: 12px; }
+.news__meta .vtag::before { content: none !important; }
+.news__meta .vtag { margin-left: 4px; }
+.pcard__v { display: block; margin-bottom: 10px; }
+.pcard__v:empty { display: none; }
+.evcard__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.vbox { background: linear-gradient(150deg, rgba(118, 168, 138, 0.16), rgba(251, 248, 241, 0.6)); }
+.vbox__head { display: inline-flex; align-items: center; gap: 6px; color: #1f6b4a !important; font-weight: 800; }
+.vbox__head svg { width: 14px; height: 14px; }
+.vbox a { color: var(--bosque); text-decoration: underline; text-decoration-color: rgba(23, 76, 60, 0.3); text-underline-offset: 3px; }
+.vbox small { display: block; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+.detail__main { display: grid; gap: 18px; align-content: start; }
+.detail__para { font-size: 17px; line-height: 1.7; color: var(--carbon); max-width: 62ch; }

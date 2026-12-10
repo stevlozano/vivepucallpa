@@ -7,6 +7,7 @@ import Reveal from "./Reveal";
 import { PageHero } from "./Pages";
 import Btn from "./Btn";
 import { SaveButton } from "./Account";
+import { VerifiedBox, VerifiedTag } from "./Verified";
 import { imageSrc, isRemote, tr, type Item } from "@/lib/schema";
 
 const fmt = (d: string, lang: string, long = false) =>
@@ -70,6 +71,7 @@ function Meta({ e }: { e: Item }) {
       {e.tag && <span>{String(e.tag)}</span>}
       {e.date && <span>{fmt(String(e.date), lang)}</span>}
       {e.access === "miembros" && <span className="news__lock">{t.news.members}</span>}
+      <VerifiedTag item={e} />
     </p>
   );
 }
@@ -106,12 +108,7 @@ export function NewsDetail({ e, locked, logged, saved }: { e: Item; locked: bool
           </article>
           <aside className="detail__side">
             <SaveButton refId={`noticias:${e.slug}`} logged={logged} saved={saved} next={here} />
-            {e.source && (
-              <div className="info">
-                <span>{n.source}</span>
-                <b><a href={String(e.source)} target="_blank" rel="noreferrer">{String(e.source_name || new URL(String(e.source)).hostname)} ↗</a></b>
-              </div>
-            )}
+            <VerifiedBox item={e} />
           </aside>
         </div>
       </section>

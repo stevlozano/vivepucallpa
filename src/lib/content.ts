@@ -12,6 +12,12 @@ const es = {
     iosText: "Toca Compartir y luego «Añadir a pantalla de inicio».",
     iosOk: "Entendido",
   },
+  verified: {
+    tag: "Verificado",
+    title: "Información verificada",
+    source: "Fuente",
+    checked: "Revisado el",
+  },
   news: {
     nav: "Noticias",
     kicker: "Noticias",
@@ -328,6 +334,12 @@ const en: Dict = {
     later: "Not now",
     iosText: "Tap Share, then «Add to Home Screen».",
     iosOk: "Got it",
+  },
+  verified: {
+    tag: "Verified",
+    title: "Verified information",
+    source: "Source",
+    checked: "Checked on",
   },
   news: {
     nav: "News",

@@ -1,0 +1,166 @@
+{
+  "revisado": "2026-12-10",
+  "actualizar": {
+    "lugares": {
+      "laguna-yarinacocha": { "source": "https://andina.pe/ingles/noticia-bellezas-ucayali-laguna-yarinacocha-y-catarata-velo-de-novia-te-esperan-823150.aspx", "source_name": "Andina" },
+      "puerto-callao": { "source": "https://andina.pe/agencia/noticia-peru-top-mustsee-attractions-in-pucallpa-728747.aspx", "source_name": "Andina" },
+      "malecon-grau-y-rio-ucayali": {
+        "source": "https://www.gob.pe/institucion/municoronelportillo/noticias/1400479-malecon-del-reloj-publico-en-pucallpa-reabrira-con-stands-y-mayor-seguridad",
+        "source_name": "Municipalidad Provincial de Coronel Portillo",
+        "body_es": "Junto al malecón está la Plaza del Reloj Público, levantada entre 1950 y 1951. Su torre de unos 25 metros es una de las postales clásicas de Pucallpa y la acompaña un monumento a Miguel Grau.\n\nLa municipalidad anunció que el malecón del Reloj Público reabrirá con stands ordenados y más seguridad, para que sea un paseo cómodo frente al río Ucayali.",
+        "body_en": "Next to the riverfront is the Public Clock Square, built in 1950–1951. Its roughly 25-metre tower is one of Pucallpa's classic landmarks, alongside a monument to Miguel Grau.\n\nThe city announced that the Public Clock riverfront will reopen with organised stalls and more security, making it a comfortable walk along the Ucayali River."
+      },
+      "juane": { "source": "https://andina.pe/ingles/noticia-expo-amazonica-2023-deleitate-estos-manjares-emblematicos-de-selva-peruana-956148.aspx", "source_name": "Andina" },
+      "arte-shipibo-konibo": { "source": "https://elcomercio.pe/vamos/semana-selva-ucayali-noticia-538226/", "source_name": "El Comercio" },
+      "ceramica-amazonica": { "source": "https://elcomercio.pe/vamos/semana-selva-ucayali-noticia-538226/", "source_name": "El Comercio" }
+    },
+    "eventos": {
+      "fiesta-de-san-juan": { "source": "https://andina.pe/agencia/noticia-san-juan-fiesta-de-amazonia-pondra-a-bailar-y-disfrutar-a-ucayali-896859.aspx", "source_name": "Andina" },
+      "carnaval-ucayalino": { "source": "https://andina.pe/INGLES/noticia-ucayali-carnival-2025-authorities-highlight-resounding-success-of-emblematic-festival-1020556.aspx", "source_name": "Andina" },
+      "semana-jubilar-viva-pucallpa": { "source": "https://www.gob.pe/institucion/municoronelportillo/noticias/1453656-pucallpa-inicia-su-semana-jubilar-a-ritmo-de-comparsas-y-concurso-de-motokars-locos", "source_name": "Municipalidad Provincial de Coronel Portillo" }
+    },
+    "noticias": {
+      "expoamazonica-2026-reunio-a-la-region-en-yarinacocha": {},
+      "mil-corredores-en-la-carrera-10k-viva-pucallpa": {},
+      "el-malecon-del-reloj-publico-reabrira-con-stands-y-mas-segur": {},
+      "asi-se-vivio-la-semana-jubilar-de-pucallpa": {}
+    }
+  },
+  "nuevos": {
+    "lugares": [
+      {
+        "slug": "plaza-de-armas-y-catedral", "type": "lugares", "name": "Plaza de Armas y Catedral",
+        "image": "/fotos/plaza-armas-dia.webp", "location": "Centro de Pucallpa", "lat": "-8.3793", "lng": "-74.5537",
+        "summary_es": "El corazón de Pucallpa: una pileta ornamental, un obelisco de unos 25 metros y el monumento al coronel Pedro Portillo, frente a la catedral.",
+        "summary_en": "Pucallpa's heart: an ornamental fountain, a roughly 25-metre obelisk and the monument to Colonel Pedro Portillo, facing the cathedral.",
+        "body_es": "La catedral de Pucallpa se inauguró en 2006. Es de estilo neogótico y combina madera con porcelana española; sus tres campanas llegaron de Italia.\n\nEn la plaza se celebran las fechas grandes de la ciudad, como el encendido navideño que organiza la municipalidad cada fin de año.",
+        "body_en": "Pucallpa Cathedral opened in 2006. It is neo-Gothic and combines wood with Spanish porcelain; its three bells came from Italy.\n\nThe square hosts the city's big moments, such as the Christmas lighting the municipality organises every year.",
+        "tip_es": "Ve al atardecer o de noche, cuando encienden la pileta y la plaza se llena de familias.",
+        "tip_en": "Go at sunset or at night, when the fountain lights up and families fill the square.",
+        "source": "https://andina.pe/agencia/noticia-peru-top-mustsee-attractions-in-pucallpa-728747.aspx", "source_name": "Andina"
+      },
+      {
+        "slug": "parque-natural-de-pucallpa", "type": "lugares", "name": "Parque Natural de Pucallpa",
+        "image": "", "location": "Av. Centenario, km 4",
+        "summary_es": "Un santuario de fauna amazónica a pocos minutos del centro, con animales rescatados del tráfico ilegal y un museo regional dentro del parque.",
+        "summary_en": "A sanctuary for Amazon wildlife minutes from downtown, with animals rescued from illegal trafficking and a regional museum inside the park.",
+        "body_es": "Según un reportaje de marzo de 2026, el parque alberga 653 ejemplares rescatados del tráfico ilegal de fauna. En 2025 recibió unos 287 mil visitantes, de los cuales 87 mil fueron extranjeros, y busca convertirse en un zoológico moderno.\n\nDentro está el Museo Regional de Ucayali, con fósiles amazónicos y cerámica shipibo.",
+        "body_en": "According to a March 2026 report, the park houses 653 animals rescued from illegal wildlife trafficking. In 2025 it welcomed about 287,000 visitors, 87,000 of them from abroad, and it aims to become a modern zoo.\n\nInside is the Ucayali Regional Museum, with Amazon fossils and Shipibo ceramics.",
+        "tip_es": "Los horarios publicados no coinciden entre fuentes: confírmalos antes de ir.",
+        "tip_en": "Published opening hours vary between sources: confirm them before you go.",
+        "source": "https://panamericana.pe/eldominical/nacionales/394098-parque-natural-pucallpa-oasis-vida-silvestre-busca-convertirse-zoologico-moderno", "source_name": "Panamericana · El Dominical"
+      },
+      {
+        "slug": "lago-imiria", "type": "lugares", "name": "Lago Imiría",
+        "image": "/fotos/ucayali-espacio.webp", "location": "Masisea, a unas horas de Pucallpa",
+        "summary_es": "Un área de conservación regional con las lagunas Imiría y Chauya, aguas de tono amarillo oscuro y comunidades shipibo-konibo en sus orillas.",
+        "summary_en": "A regional conservation area with the Imiría and Chauya lagoons, dark-yellow waters and Shipibo-Konibo communities on their shores.",
+        "body_es": "El tono amarillento del lago viene de una planta flotante que cubre gran parte del agua. Es un humedal amazónico rico en peces, incluido el paiche, y un buen lugar para pescar, remar y observar la naturaleza.\n\nSe llega a Masisea por carretera o por río; los tiempos varían según la ruta y la temporada.",
+        "body_en": "The lake's yellowish tone comes from a floating plant that covers much of the water. It is an Amazon wetland rich in fish, including paiche, and a good place to fish, paddle and watch wildlife.\n\nMasisea can be reached by road or by river; travel times vary with the route and season.",
+        "tip_es": "Organiza la visita con un operador local: los tiempos de viaje cambian mucho con la creciente del río.",
+        "tip_en": "Plan the trip with a local operator: travel times change a lot when the river rises.",
+        "source": "https://en.wikipedia.org/wiki/Lake_Imiria", "source_name": "Wikipedia · Área de Conservación Regional Imiría"
+      }
+    ],
+    "cultura": [
+      {
+        "slug": "usko-ayar-escuela-de-pintura-amazonica", "type": "cultura", "name": "Usko-Ayar, escuela de pintura amazónica",
+        "image": "", "location": "Pucallpa",
+        "summary_es": "La escuela que fundó el pintor Pablo Amaringo en 1988 para enseñar gratis la pintura y los saberes de los pueblos amazónicos.",
+        "summary_en": "The school painter Pablo Amaringo founded in 1988 to teach Amazonian painting and indigenous knowledge free of charge.",
+        "body_es": "Su nombre viene del quechua y suele traducirse como «príncipe espiritual». La escuela se dedica a rescatar y preservar los conocimientos y tradiciones de los pueblos indígenas de la Amazonía peruana.\n\nEn 1992 la ONU reconoció el proyecto. Amaringo falleció en 2009, pero la escuela sigue formando a nuevas generaciones y ha convertido a Pucallpa en un centro importante del arte amazónico.",
+        "body_en": "Its name comes from Quechua and is often translated as \"spiritual prince\". The school is devoted to rescuing and preserving the knowledge and traditions of the indigenous peoples of the Peruvian Amazon.\n\nThe UN recognised the project in 1992. Amaringo died in 2009, but the school still trains new generations and has made Pucallpa an important centre of Amazonian art.",
+        "source": "https://chacruna.net/?p=11389", "source_name": "Chacruna"
+      },
+      {
+        "slug": "comunidad-nativa-san-francisco", "type": "cultura", "name": "Comunidad nativa San Francisco",
+        "image": "/fotos/artesania-shipibo.webp", "location": "Laguna de Yarinacocha",
+        "summary_es": "Una comunidad shipibo-konibo a orillas de Yarinacocha, reconocida como atractivo turístico de Ucayali por su arte textil y su cerámica.",
+        "summary_en": "A Shipibo-Konibo community on the shores of Yarinacocha, listed among Ucayali's attractions for its textile art and ceramics.",
+        "body_es": "Las mujeres shipibo-konibo bordan y pintan los diseños kené, patrones geométricos que forman parte de su visión del mundo. En la zona también se venden obras en arcilla y bisutería de semillas.\n\nComprar directamente a las artesanas es la mejor forma de que el ingreso quede en la comunidad.",
+        "body_en": "Shipibo-Konibo women embroider and paint kené designs, geometric patterns that are part of their worldview. Clay pieces and seed jewellery are also sold in the area.\n\nBuying directly from the artisans is the best way to keep the income in the community.",
+        "tip_es": "Pregunta antes de tomar fotos a las personas y lleva efectivo en soles.",
+        "tip_en": "Ask before photographing people and bring cash in soles.",
+        "source": "https://elcomercio.pe/vamos/semana-selva-ucayali-noticia-538226/", "source_name": "El Comercio"
+      }
+    ],
+    "gastronomia": [
+      {
+        "slug": "tacacho-con-cecina", "type": "gastronomia", "name": "Tacacho con cecina",
+        "image": "/fotos/platanos-mercado.webp", "location": "Mercados y restaurantes de Pucallpa",
+        "summary_es": "Plátano verde asado y machacado con manteca de cerdo, acompañado de cecina: carne de cerdo ahumada y secada. El desayuno más amazónico.",
+        "summary_en": "Roasted green plantain mashed with pork lard, served with cecina: smoked, dried pork. The most Amazonian breakfast.",
+        "body_es": "El tacacho es una bola de plátano asado o frito, machacado y sazonado con manteca y especias. La cecina se ahuma y se seca al sol, y se sirve frita.\n\nNunca falta en la Fiesta de San Juan de las ciudades amazónicas, Pucallpa incluida.",
+        "body_en": "Tacacho is a ball of roasted or fried plantain, mashed and seasoned with lard and spices. Cecina is smoked, sun-dried and served fried.\n\nIt is a must at the San Juan festival in Amazon cities, Pucallpa included.",
+        "tip_es": "Pídelo con chorizo regional y un jugo de fruta de la zona.",
+        "tip_en": "Order it with regional chorizo and a local fruit juice.",
+        "source": "https://www.lifeder.com/platos-tipicos-ucayali/", "source_name": "Lifeder · Platos típicos de Ucayali"
+      },
+      {
+        "slug": "patarashca", "type": "gastronomia", "name": "Patarashca",
+        "image": "/fotos/productos-mercado.webp", "location": "Restaurantes de Pucallpa y Yarinacocha",
+        "summary_es": "Pescado de río envuelto en hoja de bijao con ají, cebolla y sachaculantro, asado a la parrilla hasta que se cocina en su propio vapor.",
+        "summary_en": "River fish wrapped in bijao leaf with chili, onion and wild coriander, grilled until it cooks in its own steam.",
+        "body_es": "La patarashca se hace con cualquier pescado de la zona. La hoja de bijao guarda los jugos y le da un aroma ahumado inconfundible.\n\nSe sirve con plátano o yuca sancochada.",
+        "body_en": "Patarashca is made with any local fish. The bijao leaf keeps the juices in and gives it an unmistakable smoky aroma.\n\nIt is served with boiled plantain or cassava.",
+        "source": "https://www.lifeder.com/platos-tipicos-ucayali/", "source_name": "Lifeder · Platos típicos de Ucayali"
+      },
+      {
+        "slug": "inchicapi", "type": "gastronomia", "name": "Inchicapi",
+        "image": "/fotos/maloca-yarinacocha.webp", "location": "Restaurantes de comida regional",
+        "summary_es": "La sopa de gallina con maní, yuca y sachaculantro. Su nombre viene del quechua: «inchik» es maní y «api», sopa.",
+        "summary_en": "Chicken soup with peanuts, cassava and wild coriander. Its name is Quechua: \"inchik\" means peanut and \"api\" soup.",
+        "body_es": "Es un plato de fiesta y de domingo en la selva. El maní molido le da cuerpo y un sabor suave.\n\nSuele acompañarse con arroz y plátano.",
+        "body_en": "It is a festive, Sunday dish in the jungle. Ground peanuts give it body and a mild flavour.\n\nIt usually comes with rice and plantain.",
+        "source": "https://www.lifeder.com/platos-tipicos-ucayali/", "source_name": "Lifeder · Platos típicos de Ucayali"
+      },
+      {
+        "slug": "masato-aguajina-y-chapo", "type": "gastronomia", "name": "Masato, aguajina y chapo",
+        "image": "/fotos/mercado-minorista.webp", "location": "Juguerías del mercado y ferias",
+        "summary_es": "Las bebidas de la selva: masato de yuca fermentada, aguajina de aguaje y chapo de plátano maduro.",
+        "summary_en": "Jungle drinks: masato from fermented cassava, aguajina from aguaje palm fruit and chapo from ripe plantain.",
+        "body_es": "La aguajina es un refresco de aguaje, el fruto de una palmera amazónica. El chapo es una bebida espesa de plátano maduro. El masato, de yuca fermentada, acompaña las fiestas tradicionales.\n\nLas juguerías del mercado minorista son el mejor lugar para probarlas.",
+        "body_en": "Aguajina is a drink made from aguaje, the fruit of an Amazon palm. Chapo is a thick drink of ripe plantain. Masato, from fermented cassava, accompanies traditional celebrations.\n\nThe juice stalls of the retail market are the best place to try them.",
+        "source": "https://www.lifeder.com/platos-tipicos-ucayali/", "source_name": "Lifeder · Platos típicos de Ucayali"
+      }
+    ],
+    "eventos": [
+      {
+        "slug": "aniversario-de-la-region-ucayali", "title_es": "Aniversario de la región Ucayali", "title_en": "Ucayali Region Anniversary",
+        "date": "2027-06-18", "when": "Cada 18 de junio", "place": "Pucallpa y toda la región", "tag": "Tradición",
+        "image": "/fotos/plaza-armas-tarde.webp",
+        "summary_es": "Ucayali celebra su creación como región en plena temporada de San Juan, con actividades cívicas y fiestas.",
+        "summary_en": "Ucayali celebrates its creation as a region right in San Juan season, with civic events and festivities.",
+        "body_es": "La creación de la región Ucayali se recuerda cada 18 de junio, a pocos días del día central de San Juan (24 de junio). Por eso, junio es el mes más festivo del año en Pucallpa.\n\nEl programa oficial lo publican cada año el Gobierno Regional de Ucayali y la Municipalidad Provincial de Coronel Portillo.",
+        "body_en": "The creation of the Ucayali region is commemorated every 18 June, a few days before San Juan's main day (24 June). That makes June the most festive month of the year in Pucallpa.\n\nThe official programme is published each year by the Ucayali Regional Government and the Coronel Portillo Provincial Municipality.",
+        "tip_es": "Reserva hospedaje con tiempo: junio es temporada alta.",
+        "tip_en": "Book accommodation early: June is high season.",
+        "source": "https://andina.pe/ingles/noticia-peru-tourists-invited-to-experience-san-juan-festivity-in-ucayali-region-754320.aspx", "source_name": "Andina"
+      }
+    ],
+    "noticias": [
+      {
+        "slug": "rio-ucayali-supera-el-umbral-rojo-en-pucallpa", "tag": "Ciudad", "access": "publico", "date": "2026-12-09",
+        "title_es": "El río Ucayali supera el umbral rojo en Pucallpa",
+        "title_en": "The Ucayali River passes the red threshold in Pucallpa",
+        "image": "/fotos/ucayali-espacio.webp",
+        "summary_es": "El 7 de diciembre el río marcó 147.15 m s. n. m. en la estación de Pucallpa. Las autoridades piden alejarse de las riberas.",
+        "summary_en": "On 7 December the river reached 147.15 m above sea level at the Pucallpa gauge. Authorities urge people to stay away from the banks.",
+        "body_es": "El Centro de Operaciones de Emergencia Regional (COER) de Ucayali emitió una alerta después de que el río superara el umbral hidrológico rojo, de peligro extremo. El lunes 7 de diciembre la estación de Pucallpa registró 147.15 metros sobre el nivel del mar, unos 15 centímetros por encima del límite de 147 metros.\n\nLa principal preocupación es una posible ruptura del meandro de Parahuashá. Un estudio de la Marina de Guerra de junio de 2026 recomendó reubicar a unas 5 000 familias; entre los sectores en peligro figuran Pacacocha, La Hoyada, El Mangual y la comunidad nativa Santa Martha.\n\nEl COER recomienda alejarse de las riberas, preparar una mochila de emergencia, identificar rutas hacia zonas altas y reportar cualquier ingreso de agua a las viviendas.",
+        "body_en": "Ucayali's Regional Emergency Operations Centre (COER) issued an alert after the river passed the red hydrological threshold for extreme danger. On Monday 7 December the Pucallpa gauge recorded 147.15 metres above sea level, about 15 centimetres above the 147-metre limit.\n\nThe main concern is a possible rupture of the Parahuashá meander. A June 2026 study by the Peruvian Navy recommended relocating some 5,000 families; sectors at risk include Pacacocha, La Hoyada, El Mangual and the Santa Martha native community.\n\nThe COER advises staying away from the riverbanks, preparing an emergency backpack, identifying routes to higher ground and reporting any water entering homes.",
+        "source": "https://larepublica.pe/sociedad/2026/12/09/alerta-en-pucallpa-rio-ucayali-supera-el-umbral-rojo-y-advierten-posibles-inundaciones-en-zonas-bajas-y-riberenas-263637", "source_name": "La República"
+      },
+      {
+        "slug": "pucallpa-encendio-la-navidad-2026", "tag": "Ciudad", "access": "miembros", "date": "2026-11-28",
+        "title_es": "Pucallpa encendió la Navidad 2026 en la Plaza de Armas",
+        "title_en": "Pucallpa switched on Christmas 2026 in the Main Square",
+        "image": "/fotos/plaza-armas-fuente.webp",
+        "summary_es": "La municipalidad celebró el encendido navideño con un show infantil, premios y chocolatada para las familias.",
+        "summary_en": "The municipality held the Christmas lighting with a children's show, prizes and hot chocolate for families.",
+        "body_es": "La Municipalidad Provincial de Coronel Portillo organizó el encendido navideño 2026 en la Plaza de Armas de Pucallpa. Hubo un espectáculo para niños, entrega de premios, sorpresas y la tradicional chocolatada.\n\nLa alcaldesa Janet Castagne Vásquez agradeció a las familias y señaló que fue la última actividad de su gestión en la plaza principal.",
+        "body_en": "The Coronel Portillo Provincial Municipality held the 2026 Christmas lighting in Pucallpa's Main Square, with a children's show, prizes, surprises and the traditional hot-chocolate gathering.\n\nMayor Janet Castagne Vásquez thanked the families and said it was the last activity of her administration in the main square.",
+        "source": "https://www.gacetaucayalina.com/2026/11/pucallpa-encendio-la-navidad-2026-con-espectaculo-chocolatada-y-union-familiar.html", "source_name": "Gaceta Ucayalina"
+      }
+    ]
+  }
+}
