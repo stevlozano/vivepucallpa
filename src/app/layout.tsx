@@ -17,6 +17,9 @@ export const metadata: Metadata = {
     alternateLocale: ["en_US"],
     type: "website",
   },
+  manifest: "/manifest.webmanifest",
+  icons: { icon: "/icons/vive-192.png", apple: "/icons/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "Vive Pucallpa", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = { themeColor: "#174C3C" };

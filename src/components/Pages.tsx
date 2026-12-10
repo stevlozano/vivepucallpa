@@ -7,6 +7,7 @@ import { motion, AnimatePresence, useScroll, useSpring, useTransform } from "mot
 import { useLang } from "./Providers";
 import Reveal, { SplitTitle, ease } from "./Reveal";
 import Btn from "./Btn";
+import { SaveButton } from "./Account";
 import { photo } from "@/lib/photos";
 import { MONTHS, businessCategories, imageSrc, isRemote, tr, type Item } from "@/lib/schema";
 import type { Dict } from "@/lib/content";
@@ -287,7 +288,7 @@ function evDate(e: Item, lang: string) {
 
 const paras = (s: string) => s.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 
-export function EventDetail({ e, related }: { e: Item; related: Item[] }) {
+export function EventDetail({ e, related, logged = false, saved = false }: { e: Item; related: Item[]; logged?: boolean; saved?: boolean }) {
   const { t, lang } = useLang();
   const ev = t.pages.ev;
   const title = tr(e, "title", lang);
@@ -320,6 +321,7 @@ export function EventDetail({ e, related }: { e: Item; related: Item[] }) {
             ))}
           </div>
           <aside className="detail__side">
+            <SaveButton refId={`eventos:${e.slug}`} logged={logged} saved={saved} next={`/eventos/${e.slug}`} />
             <div className="info"><span>{ev.when}</span><b>{longDate || String(e.when ?? "")}</b>{longDate && e.when && <small>{String(e.when)}</small>}</div>
             {e.place && <div className="info"><span>{ev.where}</span><b>{String(e.place)}</b></div>}
             {tip && <div className="info info--tip"><span>{ev.tip}</span><b>{tip}</b></div>}

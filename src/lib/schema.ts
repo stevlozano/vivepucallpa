@@ -12,7 +12,7 @@ export type Field = {
   help?: string;
 };
 
-export type ResourceKey = "marcas" | "lugares" | "eventos";
+export type ResourceKey = "marcas" | "lugares" | "eventos" | "noticias";
 
 export const businessCategories = [
   { value: "restaurante", label: "Restaurante" },
@@ -30,6 +30,13 @@ export const placeTypes = [
   { value: "lugares", label: "Lugares" },
   { value: "gastronomia", label: "Gastronomía" },
   { value: "cultura", label: "Cultura" },
+];
+
+export const newsTags = ["Ciudad", "Cultura", "Turismo", "Negocios", "Deporte", "Servicios"];
+
+export const accessOptions = [
+  { value: "publico", label: "Todo el mundo" },
+  { value: "miembros", label: "Solo miembros (cuenta gratis)" },
 ];
 
 export const statusOptions = [
@@ -100,6 +107,25 @@ export const resources: Record<ResourceKey, { label: string; singular: string; f
       { name: "lat", label: "Latitud (mapa)", type: "text", help: "Para el botón «Cómo llegar»." },
       { name: "lng", label: "Longitud (mapa)", type: "text" },
       { name: "sample", label: "Es un ejemplo", type: "checkbox" },
+    ],
+  },
+  noticias: {
+    label: "Noticias",
+    singular: "noticia",
+    fields: [
+      { name: "title_es", label: "Titular (español)", type: "text", required: true },
+      { name: "title_en", label: "Titular (inglés)", type: "text" },
+      { name: "date", label: "Fecha", type: "date", required: true },
+      { name: "tag", label: "Sección", type: "select", options: newsTags.map((t) => ({ value: t, label: t })) },
+      { name: "access", label: "Quién puede leerla", type: "select", options: accessOptions, help: "«Solo miembros»: los visitantes ven el resumen y se les invita a crear su cuenta gratis." },
+      { name: "status", label: "Estado", type: "select", options: statusOptions },
+      { name: "summary_es", label: "Resumen (español)", type: "textarea", help: "Una o dos líneas. Lo ve todo el mundo." },
+      { name: "summary_en", label: "Resumen (inglés)", type: "textarea" },
+      { name: "body_es", label: "Nota completa (español)", type: "textarea", help: "Separa los párrafos con una línea en blanco." },
+      { name: "body_en", label: "Nota completa (inglés)", type: "textarea" },
+      { name: "image", label: "Imagen", type: "image" },
+      { name: "source", label: "Fuente (enlace)", type: "url", help: "La nota o comunicado original." },
+      { name: "source_name", label: "Nombre de la fuente", type: "text", help: "Ej.: Andina, Municipalidad de Coronel Portillo" },
     ],
   },
 };

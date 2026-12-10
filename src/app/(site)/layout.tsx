@@ -1,11 +1,13 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Cursor from "@/components/Cursor";
+import { currentUser } from "@/lib/users";
 
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const me = await currentUser().catch(() => null);
   return (
     <>
-      <Nav />
+      <Nav user={me ? { name: me.name } : null} />
       <Cursor />
       {children}
       <Footer />

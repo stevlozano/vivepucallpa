@@ -11,7 +11,22 @@ import { r2 } from "./r2";
 import type { Item, ResourceKey } from "./schema";
 import { slugify } from "./schema";
 
-type DB = Record<ResourceKey, Item[]>;
+/** Cuenta de visitante (turista o residente). La contraseña solo se guarda como huella scrypt. */
+export type Account = {
+  id: string;
+  name: string;
+  email: string;
+  pass: string;
+  country?: string;
+  kind?: "turista" | "residente";
+  lang?: "es" | "en";
+  status: "activa" | "bloqueada";
+  saved: string[]; // «eventos:slug», «noticias:slug»
+  createdAt: string;
+  lastLogin?: string;
+};
+
+type DB = Record<ResourceKey, Item[]> & { cuentas: Account[] };
 
 const FILE = path.join(process.cwd(), "data", "db.json");
 const now = () => new Date().toISOString();
@@ -47,7 +62,23 @@ function seed(): DB {
       seedItem({"title_es": "Semana Jubilar: ¡Viva Pucallpa!", "title_en": "Pucallpa Anniversary Week", "date": "2027-10-13", "when": "Primera quincena de octubre · día central 13", "place": "Plaza de Armas y calles del centro", "tag": "Tradición", "summary_es": "El aniversario de la ciudad: corsos, pasacalles, concursos de comparsas y la carrera 10K.", "summary_en": "The city's anniversary: parades, street processions, dance contests and a 10K race.", "body_es": "Pucallpa celebra su aniversario cada 13 de octubre; se considera que fue fundada en 1888, aunque algunas fuentes hablan de 1883. La Municipalidad Provincial de Coronel Portillo organiza una semana entera de actividades bajo el nombre «¡Viva Pucallpa!».\n\nHay corsos y pasacalles por el centro, concursos de comparsas, actividades costumbristas y competencias tan locales como el concurso de «motokars locos». En 2026 la carrera 10K Viva Pucallpa reunió a cerca de mil corredores.\n\nEl día central, 13 de octubre, la Plaza de Armas es el punto de encuentro.", "body_en": "Pucallpa celebrates its anniversary every 13 October; it is considered to have been founded in 1888, although some sources say 1883. The provincial municipality of Coronel Portillo organises a whole week of events under the name «¡Viva Pucallpa!».\n\nThere are parades and street processions downtown, dance-troupe contests, traditional activities and very local competitions such as the «crazy motokars» contest. In 2026 the Viva Pucallpa 10K race gathered around a thousand runners.\n\nOn the main day, 13 October, the Plaza de Armas is the meeting point.", "tip_es": "El programa sale a inicios de octubre en las redes de la Municipalidad de Coronel Portillo.", "tip_en": "The programme is published in early October on the Coronel Portillo municipality's channels.", "image": "/fotos/plaza-armas-tarde.webp", "gallery": "/fotos/plaza-armas-dia.webp, /fotos/plaza-armas-fuente.webp", "lat": "-8.3832", "lng": "-74.5323", "sample": false, "status": "publicado"}),
       seedItem({ title_es: "Intercambio de idiomas", title_en: "Language exchange", when: "Cada jueves", place: "Café del centro", tag: "Comunidad", summary_es: "Practica español e inglés con residentes y recién llegados.", summary_en: "Practise Spanish and English with locals and newcomers.", sample: true, status: "oculto" }),
     ],
+    noticias: [
+      seedItem({"title_es": "ExpoAmazónica 2026 reunió a la región en Yarinacocha", "title_en": "ExpoAmazónica 2026 brought the region together in Yarinacocha", "date": "2026-10-25", "tag": "Negocios", "access": "publico", "summary_es": "La XV edición de la feria amazónica se realizó del 22 al 25 de octubre en el Campo Ferial de Yarinacocha, con más de 400 stands.", "summary_en": "The 15th edition of the Amazon fair took place from 22 to 25 October at the Yarinacocha fairground, with more than 400 stands.", "body_es": "Pucallpa fue sede de la XV ExpoAmazónica, organizada por el Gobierno Regional de Ucayali junto a la Mancomunidad Regional Amazónica. La feria se instaló del 22 al 25 de octubre en el Campo Ferial de Yarinacocha.\n\nLos organizadores proyectaron más de 400 stands y unos 60 000 visitantes, con productores, emprendimientos y regiones amazónicas mostrando su oferta. También se anunció una meta de más de 7 millones de dólares en expectativas de negocio.\n\nPara quienes viven o llegan a la ciudad, la feria es una buena ocasión para conocer productos de la región y contactar proveedores locales.", "body_en": "Pucallpa hosted the 15th ExpoAmazónica, organised by the Ucayali Regional Government together with the Amazon Regional Commonwealth. The fair ran from 22 to 25 October at the Yarinacocha fairground.\n\nOrganisers expected more than 400 stands and around 60,000 visitors, with producers, small businesses and Amazon regions showcasing their offer. A target of more than US$7 million in business expectations was also announced.\n\nFor people living in or arriving to the city, the fair is a good chance to discover regional products and meet local suppliers.", "image": "/fotos/puerto-callao-aereo.webp", "source": "https://andina.pe/ingles/noticia-expoamazonica-2026-in-pucallpa-over-400-stands-and-60000-visitors-expected-1096940.aspx", "source_name": "Andina"}),
+      seedItem({"title_es": "Mil corredores en la Carrera 10K Viva Pucallpa", "title_en": "A thousand runners at the Viva Pucallpa 10K", "date": "2026-10-11", "tag": "Deporte", "access": "publico", "summary_es": "La carrera por el aniversario de la ciudad reunió a cerca de mil participantes el domingo 11 de octubre.", "summary_en": "The race for the city's anniversary gathered around a thousand participants on Sunday 11 October.", "body_es": "Como parte de la Semana Jubilar, la Municipalidad Provincial de Coronel Portillo organizó la Carrera 10K Viva Pucallpa 2026. Cerca de mil competidores se reunieron desde las 6:30 de la mañana del domingo 11 de octubre.\n\nLa carrera se sumó a los corsos, pasacalles y concursos de comparsas con los que la ciudad celebró su aniversario, cuyo día central es el 13 de octubre.", "body_en": "As part of Anniversary Week, the provincial municipality of Coronel Portillo organised the Viva Pucallpa 10K 2026. Around a thousand runners gathered from 6:30 a.m. on Sunday 11 October.\n\nThe race joined the parades, street processions and dance-troupe contests with which the city celebrated its anniversary, whose main day is 13 October.", "image": "/fotos/plaza-armas-dia.webp", "source": "https://www.gob.pe/institucion/municoronelportillo/noticias/1456831-mil-competidores-congrego-carrera-10k-viva-pucallpa-2026", "source_name": "Municipalidad de Coronel Portillo"}),
+      seedItem({"title_es": "El malecón del Reloj Público reabrirá con stands y más seguridad", "title_en": "The Public Clock waterfront will reopen with stalls and more security", "date": "2026-09-01", "tag": "Ciudad", "access": "miembros", "summary_es": "La Municipalidad de Coronel Portillo anunció la reapertura del malecón del Reloj Público con módulos de venta y mayor seguridad.", "summary_en": "The Coronel Portillo municipality announced the reopening of the Public Clock waterfront with stalls and more security.", "body_es": "La Municipalidad Provincial de Coronel Portillo anunció que el malecón del Reloj Público, frente al río Ucayali, volverá a abrirse al público con stands de venta y un refuerzo de la seguridad en la zona.\n\nEl malecón es uno de los paseos más visitados del centro de Pucallpa, sobre todo al atardecer. Revisa los canales oficiales de la municipalidad para conocer la fecha y el horario de reapertura.", "body_en": "The provincial municipality of Coronel Portillo announced that the Public Clock waterfront, facing the Ucayali river, will reopen to the public with vendor stalls and stronger security in the area.\n\nThe waterfront is one of the most visited walks in downtown Pucallpa, especially at sunset. Check the municipality's official channels for the reopening date and hours.", "image": "/fotos/puerto-pucallpa.webp", "source": "https://www.gob.pe/institucion/municoronelportillo/noticias/1400479-malecon-del-reloj-publico-en-pucallpa-reabrira-con-stands-y-mayor-seguridad", "source_name": "Municipalidad de Coronel Portillo"}),
+      seedItem({"title_es": "Así se vivió la Semana Jubilar de Pucallpa", "title_en": "How Pucallpa celebrated its Anniversary Week", "date": "2026-10-13", "tag": "Cultura", "access": "miembros", "summary_es": "Del 5 al 13 de octubre la ciudad celebró su aniversario con comparsas, corsos y el concurso de «motokars locos».", "summary_en": "From 5 to 13 October the city celebrated its anniversary with dance troupes, parades and the «crazy motokars» contest.", "body_es": "La alcaldía provincial dio inicio a la Semana Jubilar de Pucallpa, que se extendió del lunes 5 al martes 13 de octubre. Hubo actividades costumbristas, corsos, pasacalles y concursos de comparsas por las calles del centro.\n\nUno de los momentos más comentados fue el concurso de «motokars locos», con mototaxis decorados de todas las formas posibles. El 13 de octubre, día central, la Plaza de Armas volvió a ser el punto de encuentro.", "body_en": "The provincial mayor's office opened Pucallpa's Anniversary Week, which ran from Monday 5 to Tuesday 13 October. There were traditional activities, parades, street processions and dance-troupe contests through downtown.\n\nOne of the most talked-about moments was the «crazy motokars» contest, with motorcycle taxis decorated in every possible way. On 13 October, the main day, the Plaza de Armas was once again the meeting point.", "image": "/fotos/carnaval-guacamayo.webp", "source": "https://www.gob.pe/institucion/municoronelportillo/noticias/1453656-pucallpa-inicia-su-semana-jubilar-a-ritmo-de-comparsas-y-concurso-de-motokars-locos", "source_name": "Municipalidad de Coronel Portillo"}),
+    ],
+    cuentas: [],
   };
+}
+
+/** Datos guardados antes de que existieran noticias o cuentas: completa lo que falte sin tocar lo demás. */
+function normalize(db: Partial<DB>): DB {
+  const base = seed();
+  for (const k of ["marcas", "lugares", "eventos", "noticias", "cuentas"] as const) {
+    if (!Array.isArray(db[k])) (db as Record<string, unknown>)[k] = base[k];
+  }
+  return db as DB;
 }
 
 const DATA_KEY = "vivepucallpa/db.json";
@@ -62,7 +93,7 @@ async function load(): Promise<DB> {
   if (r) {
     try {
       const res = await r.s3.send(new GetObjectCommand({ Bucket: r.bucket, Key: DATA_KEY }));
-      return JSON.parse(await res.Body!.transformToString("utf-8")) as DB;
+      return normalize(JSON.parse(await res.Body!.transformToString("utf-8")));
     } catch (e) {
       if ((e as { name?: string }).name !== "NoSuchKey") throw e;
       const db = seed(); // primera vez: crea los datos iniciales en el bucket
@@ -72,7 +103,7 @@ async function load(): Promise<DB> {
     }
   }
   try {
-    return JSON.parse(await fs.readFile(FILE, "utf8")) as DB;
+    return normalize(JSON.parse(await fs.readFile(FILE, "utf8")));
   } catch {
     const db = seed();
     if (!process.env.VERCEL) await persist(db);
@@ -148,5 +179,45 @@ export async function counts() {
     publicado: db[k].filter((i) => i.status === "publicado").length,
     pendiente: db[k].filter((i) => i.status === "pendiente").length,
   });
-  return { marcas: by("marcas"), lugares: by("lugares"), eventos: by("eventos") };
+  return {
+    marcas: by("marcas"),
+    lugares: by("lugares"),
+    eventos: by("eventos"),
+    noticias: by("noticias"),
+    cuentas: { total: db.cuentas.length, bloqueadas: db.cuentas.filter((a) => a.status === "bloqueada").length },
+  };
+}
+
+/* ---------- Cuentas de visitantes ---------- */
+const clean = (email: string) => email.trim().toLowerCase();
+
+export async function listAccounts() {
+  const db = await load();
+  return [...db.cuentas].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+export async function findAccount(by: { id?: string; email?: string }) {
+  const db = await load();
+  return db.cuentas.find((a) => (by.id ? a.id === by.id : a.email === clean(by.email ?? ""))) ?? null;
+}
+export async function createAccount(data: Omit<Account, "id" | "createdAt" | "status" | "saved" | "email"> & { email: string }) {
+  const db = await load();
+  const email = clean(data.email);
+  if (db.cuentas.some((a) => a.email === email)) return null;
+  const acc: Account = { ...data, email, id: randomUUID(), status: "activa", saved: [], createdAt: now() };
+  db.cuentas.push(acc);
+  await persist(db);
+  return acc;
+}
+export async function updateAccount(id: string, patch: Partial<Account>) {
+  const db = await load();
+  const i = db.cuentas.findIndex((a) => a.id === id);
+  if (i < 0) return null;
+  db.cuentas[i] = { ...db.cuentas[i], ...patch, id };
+  await persist(db);
+  return db.cuentas[i];
+}
+export async function removeAccount(id: string) {
+  const db = await load();
+  db.cuentas = db.cuentas.filter((a) => a.id !== id);
+  await persist(db);
 }

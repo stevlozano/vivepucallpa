@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { checkPassword, endSession, requireAdmin, startSession } from "@/lib/auth";
-import { remove, save } from "@/lib/db";
+import { remove, removeAccount, save, updateAccount } from "@/lib/db";
 import { resources, type ResourceKey } from "@/lib/schema";
 
 export type FormState = { error?: string; ok?: boolean; at?: number };
@@ -42,7 +42,7 @@ export async function saveItem(resource: string, id: string | null, _prev: FormS
       data[f.name] = fd.get(f.name) === "on";
       continue;
     }
-    const v = String(fd.get(f.name) ?? "").trim().slice(0, f.type === "textarea" ? 2000 : 300);
+    const v = String(fd.get(f.name) ?? "").trim().slice(0, f.type === "textarea" ? 8000 : 300);
     if (f.required && !v) return { error: `Falta: ${f.label}` };
     if (f.type === "select" && v && f.options && !f.options.some((o) => o.value === v)) return { error: `Valor inválido en ${f.label}` };
     if (f.type === "url" && v && !/^https?:\/\//.test(v)) return { error: `${f.label} debe empezar con https://` };
@@ -69,5 +69,18 @@ export async function deleteItem(resource: string, id: string) {
   await requireAdmin();
   if (!isResource(resource)) return;
   await remove(resource, id);
+  refresh();
+}
+
+/** Bloquea o reactiva una cuenta de visitante. Bloqueada, pierde la sesión y el acceso a lo de miembros al instante. */
+export async function setAccountStatus(id: string, status: "activa" | "bloqueada") {
+  await requireAdmin();
+  await updateAccount(id, { status });
+  refresh();
+}
+
+export async function deleteAccount(id: string) {
+  await requireAdmin();
+  await removeAccount(id);
   refresh();
 }

@@ -5,10 +5,11 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import {
-  Bell, CalendarDays, ChartNoAxesColumn, ChevronLeft, ExternalLink, LayoutGrid, LogOut, MapPin, Moon, Store, Sun, type LucideIcon,
+  Bell, CalendarDays, ChartNoAxesColumn, ChevronLeft, Download, ExternalLink, LayoutGrid, LogOut, MapPin, Moon, Newspaper, Store, Sun, Users, type LucideIcon,
 } from "lucide-react";
 import { Symbol } from "../Logo";
 import { logout } from "@/app/devpucallpa/actions";
+import { useInstall } from "../InstallApp";
 
 type Item = { href: string; label: string; icon: LucideIcon; badge?: number };
 
@@ -30,10 +31,11 @@ function useFlag(key: string, initial: boolean) {
 }
 
 /** Consola de Vive Pucallpa: mismo esqueleto que la consola /dev de Jarry Style, con la paleta de la marca. */
-export default function AdminShell({ children, pending, counts }: { children: React.ReactNode; pending: number; counts: { marcas: number; lugares: number; eventos: number } }) {
+export default function AdminShell({ children, pending, counts }: { children: React.ReactNode; pending: number; counts: { marcas: number; lugares: number; eventos: number; noticias: number; cuentas: number } }) {
   const path = usePathname();
   const [open, setOpen] = useFlag("vp-dev-side", true);
   const [dark, setDark] = useFlag("vp-dev-dark", false);
+  const { canInstall, install } = useInstall();
 
   const sections: { title: string; items: Item[] }[] = [
     { title: "Plataforma", items: [{ href: ROOT, label: "Resumen general", icon: ChartNoAxesColumn, badge: pending }] },
@@ -43,8 +45,10 @@ export default function AdminShell({ children, pending, counts }: { children: Re
         { href: `${ROOT}/marcas`, label: "Marcas", icon: Store, badge: counts.marcas },
         { href: `${ROOT}/lugares`, label: "Lugares y cultura", icon: MapPin, badge: counts.lugares },
         { href: `${ROOT}/eventos`, label: "Eventos", icon: CalendarDays, badge: counts.eventos },
+        { href: `${ROOT}/noticias`, label: "Noticias", icon: Newspaper, badge: counts.noticias },
       ],
     },
+    { title: "Comunidad", items: [{ href: `${ROOT}/cuentas`, label: "Cuentas", icon: Users, badge: counts.cuentas }] },
   ];
   const all = sections.flatMap((s) => s.items);
   const active = all
@@ -87,6 +91,11 @@ export default function AdminShell({ children, pending, counts }: { children: Re
                 <Moon className={dark ? "" : "is-off"} />
               </span>
             </ToolButton>
+            {canInstall && (
+              <ToolButton open={open} label="Instalar app Dev" onClick={install}>
+                <Download />
+              </ToolButton>
+            )}
             <ToolButton open={open} label="Ver sitio" href="/">
               <ExternalLink />
             </ToolButton>

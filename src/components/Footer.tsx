@@ -7,6 +7,7 @@ import { useLang } from "./Providers";
 import { Logo } from "./Logo";
 import Btn from "./Btn";
 import { ease } from "./Reveal";
+import InstallApp from "./InstallApp";
 
 /** Hora local de Pucallpa (UTC−5), viva. */
 function PucallpaClock({ lang }: { lang: "es" | "en" }) {
@@ -36,8 +37,8 @@ export default function Footer() {
   const waveX = useTransform(scrollYProgress, [0, 1], ["0%", "-8%"]);
 
   const cols = [
-    { title: t.footer.discover, links: [["/explorar", t.nav.explore], ["/gastronomia", t.nav.food], ["/cultura", t.nav.culture], ["/eventos", t.nav.events]] },
-    { title: t.footer.live, links: [["/vivir", t.nav.live], ["/marcas", t.nav.business], ["/empresas", t.nav.forBusiness], ["/#mapa", t.map.kicker]] },
+    { title: t.footer.discover, links: [["/explorar", t.nav.explore], ["/gastronomia", t.nav.food], ["/cultura", t.nav.culture], ["/eventos", t.nav.events], ["/noticias", t.news.nav]] },
+    { title: t.footer.live, links: [["/vivir", t.nav.live], ["/marcas", t.nav.business], ["/empresas", t.nav.forBusiness], ["/#mapa", t.map.kicker], ["/cuenta", t.account.nav]] },
     { title: t.footer.brandCol, links: [["/brand", t.footer.brand], ["/creditos", t.footer.credits]] },
   ];
 
@@ -94,6 +95,7 @@ export default function Footer() {
       <div className="container foot__bottom">
         <span>© {new Date().getFullYear()} Vive Pucallpa · {t.footer.made}</span>
         <span className="foot__coords">8°22′ S · 74°33′ O</span>
+        <InstallApp className="foot__install" label={t.account.install} />
         <Btn variant="glass" onClick={() => (window.vpScroll ? window.vpScroll.scrollTo(0, { duration: 1.6 }) : window.scrollTo({ top: 0, behavior: "smooth" }))}>{t.footer.top + " ↑"}</Btn>
       </div>
     </footer>

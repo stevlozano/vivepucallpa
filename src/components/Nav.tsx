@@ -12,7 +12,7 @@ import { ease } from "./Reveal";
 // Páginas sin foto de portada: ahí la barra empieza en su versión clara (texto oscuro).
 const noPhotoHero = ["/creditos"];
 
-export default function Nav() {
+export default function Nav({ user = null }: { user?: { name: string } | null }) {
   const { t, lang, setLang } = useLang();
   const path = usePathname();
   const { scrollY, scrollYProgress } = useScroll();
@@ -41,6 +41,7 @@ export default function Nav() {
     { href: "/vivir", label: t.nav.live },
     { href: "/cultura", label: t.nav.culture },
     { href: "/eventos", label: t.nav.events },
+    { href: "/noticias", label: t.news.nav },
     { href: "/marcas", label: t.nav.business },
   ];
   const isActive = (h: string) => path === h || path.startsWith(h + "/");
@@ -86,6 +87,12 @@ export default function Nav() {
         </nav>
         <div className="nav__right">
           <span className="nav__lang"><LangToggle id="bar" /></span>
+          <Link href="/cuenta" className={`nav__acct ${user ? "is-in" : ""}`} aria-label={user ? t.account.nav : t.account.join}>
+              <span className="nav__avatar" aria-hidden>{user ? user.name.trim()[0]?.toUpperCase() : (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
+              )}</span>
+              <span className="nav__accttxt">{user ? t.account.nav : t.account.join}</span>
+            </Link>
           <span className="nav__cta">
             <Btn href="/empresas" variant="achiote">{t.nav.forBusiness}</Btn>
           </span>
@@ -118,6 +125,7 @@ export default function Nav() {
             </nav>
             <motion.div className="menu__foot" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ delay: 0.5, duration: 0.5 }}>
               <LangToggle id="menu" />
+              <Btn href="/cuenta" variant="glass">{user ? t.account.nav : t.account.join}</Btn>
               <Btn href="/empresas" variant="achiote" arrow>{t.nav.forBusiness}</Btn>
             </motion.div>
           </motion.div>

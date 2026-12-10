@@ -12,6 +12,7 @@ const DESC: Record<ResourceKey, string> = {
   marcas: "Los negocios registrados en Vive Pucallpa. Publica las solicitudes nuevas, edita sus datos o quítalos del sitio.",
   lugares: "Lugares, platos y cultura que aparecen en Explorar, Gastronomía y Cultura.",
   eventos: "La agenda de la ciudad. Solo se muestran los publicados.",
+  noticias: "Lo que pasa en la ciudad. Elige en cada nota si la lee todo el mundo o solo los miembros con cuenta.",
 };
 
 export default async function ResourceList({
@@ -40,8 +41,10 @@ export default async function ResourceList({
       ? `${businessCategories.find((c) => c.value === i.category)?.label ?? ""} · plan ${i.plan ?? "gratuita"}`
       : key === "lugares"
       ? placeTypes.find((p) => p.value === i.type)?.label ?? ""
+      : key === "noticias"
+      ? [i.date, i.tag, i.access === "miembros" ? "solo miembros" : "pública"].filter(Boolean).join(" · ")
       : [i.date, i.when, i.place].filter(Boolean).join(" · ");
-  const publicHref = (i: (typeof items)[number]) => (key === "marcas" ? `/marcas/${i.slug}` : key === "lugares" ? `/lugar/${i.slug}` : `/eventos/${i.slug}`);
+  const publicHref = (i: (typeof items)[number]) => (key === "marcas" ? `/marcas/${i.slug}` : key === "lugares" ? `/lugar/${i.slug}` : `/${key}/${i.slug}`);
 
   return (
     <>
