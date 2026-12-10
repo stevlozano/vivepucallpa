@@ -1,0 +1,32 @@
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/playfair-display/wght.css";
+import "@fontsource-variable/playfair-display/wght-italic.css";
+import "./globals.css";
+import Providers from "@/components/Providers";
+
+export const metadata: Metadata = {
+  title: "Vive Pucallpa · La Amazonía se vive",
+  description:
+    "Plataforma bilingüe para conocer, vivir y hacer negocios en Pucallpa: lugares, gastronomía, servicios, negocios y eventos. / The Amazon, lived: a bilingual guide to Pucallpa, Peru.",
+  openGraph: {
+    title: "Vive Pucallpa",
+    description: "La Amazonía se vive · The Amazon, lived.",
+    locale: "es_PE",
+    alternateLocale: ["en_US"],
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = { themeColor: "#174C3C" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="es">
+      <body suppressHydrationWarning>
+        <Providers>{children}</Providers>
+      </body>
+    </html>
+  );
+}
