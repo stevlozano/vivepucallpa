@@ -146,8 +146,8 @@ export function pgStore(q: Query, initialData: () => Promise<Seed>, slugify: (s:
       await init();
       const cur = (await q(`select data from accounts where id = $1`, [id]))[0]?.data as Account | undefined;
       if (!cur) return null;
-      const acc = { ...cur, ...patch, id };
-      await q(`update accounts set status = $2, data = $3 where id = $1`, [id, acc.status, JSON.stringify(acc)]);
+      const acc = { ...cur, ...patch, id, email: String(patch.email ?? cur.email).trim().toLowerCase() };
+      await q(`update accounts set email = $2, status = $3, data = $4 where id = $1`, [id, acc.email, acc.status, JSON.stringify(acc)]);
       return acc;
     },
     async removeAccount(id: string) {

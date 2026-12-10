@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { AccountHome, AuthPanel } from "@/components/Account";
+import { AuthPanel } from "@/components/Account";
+import { AccountHome } from "@/components/AccountHome";
 import { get } from "@/lib/db";
 import { currentUser } from "@/lib/users";
 import type { Item } from "@/lib/schema";
@@ -23,5 +24,5 @@ export default async function CuentaPage({ searchParams }: { searchParams: Promi
     )
   ).filter((x): x is { kind: "eventos" | "noticias"; item: Item } => Boolean(x));
 
-  return <main className="acc-page"><AccountHome user={{ name: me.name, email: me.email, createdAt: me.createdAt, kind: me.kind, country: me.country }} saved={saved} /></main>;
+  return <main className="acc-page"><AccountHome user={{ name: me.name, email: me.email, createdAt: me.createdAt, kind: me.kind, country: me.country, lang: me.lang }} saved={saved} /></main>;
 }
