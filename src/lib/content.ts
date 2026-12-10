@@ -283,6 +283,7 @@ const es = {
     verified: "Verificado",
     sampleNote: "Este negocio es un ejemplo de cómo se verá una ficha.",
     related: "También te puede interesar",
+    recipe: { kicker: "Receta", title: "Prepáralo en casa", ingredients: "Ingredientes", steps: "Paso a paso", time: "Tiempo", serves: "Porciones", photos: "Así se ve", note: "Receta casera tradicional: cada familia tiene su versión." },
     ev: { when: "Cuándo", where: "Dónde", tip: "Consejo", directions: "Cómo llegar", calendar: "Agregar a mi calendario", gallery: "Galería", more: "Más eventos", all: "Todos los eventos", see: "Ver evento" },
     form: {
       title: "Registra tu negocio",
@@ -606,6 +607,7 @@ const en: Dict = {
     verified: "Verified",
     sampleNote: "This business is a sample of what a listing looks like.",
     related: "You might also like",
+    recipe: { kicker: "Recipe", title: "Make it at home", ingredients: "Ingredients", steps: "Step by step", time: "Time", serves: "Serves", photos: "What it looks like", note: "A traditional home recipe: every family has its own version." },
     ev: { when: "When", where: "Where", tip: "Tip", directions: "Directions", calendar: "Add to my calendar", gallery: "Gallery", more: "More events", all: "All events", see: "See event" },
     form: {
       title: "List your business",

@@ -132,8 +132,80 @@ export function PlaceDetail({ item, related, backHref, backLabel }: { item: Item
           )}
         </aside>
       </section>
+      <Recipe item={item} />
+      <PhotoStrip item={item} />
       {related.length > 0 && <PlaceGrid items={related} title={t.pages.related} />}
     </>
+  );
+}
+
+const lines = (s: string) => s.split("\n").map((l) => l.replace(/^\s*(?:[-•*]|\d+[.)])\s*/, "").trim()).filter(Boolean);
+
+/** Receta del plato: ingredientes y pasos, si la ficha los tiene. */
+function Recipe({ item }: { item: Item }) {
+  const { t, lang } = useLang();
+  const r = t.pages.recipe;
+  const ing = lines(tr(item, "ingredients", lang));
+  const steps = lines(tr(item, "steps", lang));
+  if (!ing.length && !steps.length) return null;
+  return (
+    <section className="section container recipe">
+      <div className="recipe__head">
+        <Reveal><p className="kicker">{r.kicker}</p></Reveal>
+        <SplitTitle className="h2" text={r.title} />
+        {(item.recipe_time || item.recipe_serves) && (
+          <Reveal className="recipe__facts">
+            {item.recipe_time && <span><small>{r.time}</small>{String(item.recipe_time)}</span>}
+            {item.recipe_serves && <span><small>{r.serves}</small>{String(item.recipe_serves)}</span>}
+          </Reveal>
+        )}
+      </div>
+      <div className="recipe__grid">
+        {ing.length > 0 && (
+          <Reveal className="recipe__ing">
+            <h3>{r.ingredients}</h3>
+            <ul>{ing.map((x, i) => <li key={i}>{x}</li>)}</ul>
+          </Reveal>
+        )}
+        {steps.length > 0 && (
+          <div className="recipe__steps">
+            <h3>{r.steps}</h3>
+            <ol>
+              {steps.map((x, i) => (
+                <Reveal as="li" key={i} delay={i * 0.04}><span className="recipe__n">{i + 1}</span><p>{x}</p></Reveal>
+              ))}
+            </ol>
+            <p className="recipe__note">{r.note}</p>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/** Foto principal y fotos extra con su autor y licencia. */
+function PhotoStrip({ item }: { item: Item }) {
+  const { t } = useLang();
+  const extra = lines(String(item.photos ?? "")).map((l) => {
+    const [src, ...cap] = l.split("|");
+    return { src: src.trim(), cap: cap.join("|").trim() };
+  });
+  const all = [...(item.image && item.image_credit ? [{ src: String(item.image), cap: String(item.image_credit) }] : []), ...extra].filter((p) => p.src);
+  if (!all.length) return null;
+  return (
+    <section className="section container evgallery-wrap">
+      <Reveal><p className="kicker">{t.pages.recipe.photos}</p></Reveal>
+      <div className={`evgallery evgallery--${Math.min(all.length, 4)}`}>
+        {all.map((p, i) => (
+          <Reveal key={p.src + i} delay={i * 0.06} className="evgallery__item">
+            <figure>
+              <Image src={imageSrc(p.src)} unoptimized={isRemote(p.src)} alt={p.cap.split(" · ")[0] || String(item.name)} fill sizes="(max-width: 860px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+              {p.cap && <figcaption>{p.cap}</figcaption>}
+            </figure>
+          </Reveal>
+        ))}
+      </div>
+    </section>
   );
 }
 

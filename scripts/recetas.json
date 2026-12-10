@@ -1,0 +1,152 @@
+{
+  "revisado": "2026-12-10",
+  "actualizar": {
+    "lugares": {
+      "juane": {
+        "recipe_time": "2 h",
+        "recipe_serves": "6 juanes",
+        "ingredients_es": "1 kg de arroz\n6 presas de gallina o pollo\n6 huevos (3 sancochados y 3 crudos)\n6 aceitunas negras\n2 cdas de palillo (cúrcuma)\n1 cebolla, ajo, comino y orégano\n12 hojas de bijao\nSal y sachaculantro",
+        "ingredients_en": "1 kg rice\n6 chicken pieces\n6 eggs (3 boiled, 3 raw)\n6 black olives\n2 tbsp palillo (turmeric)\n1 onion, garlic, cumin and oregano\n12 bijao leaves\nSalt and wild coriander",
+        "steps_es": "Sazona la gallina con ajo, comino, palillo y sal, y cocínala en agua con cebolla hasta que esté suave. Guarda el caldo.\nCocina el arroz con el caldo de la gallina y el palillo para que quede amarillo.\nDeja enfriar el arroz y mézclalo con los huevos crudos y el sachaculantro picado.\nPasa las hojas de bijao por fuego suave para que no se rompan y cruza dos hojas.\nPon una porción de arroz, una presa, medio huevo sancochado y una aceituna. Cierra en forma de bolsa y amarra con tira de bijao.\nHierve los juanes en agua con sal unos 40 minutos. Sírvelos con plátano y ají de cocona.",
+        "steps_en": "Season the chicken with garlic, cumin, palillo and salt, and simmer it with onion until tender. Keep the broth.\nCook the rice in the chicken broth with palillo so it turns yellow.\nLet the rice cool and mix it with the raw eggs and chopped wild coriander.\nPass the bijao leaves over a low flame so they don't tear, and cross two leaves.\nAdd a portion of rice, a chicken piece, half a boiled egg and an olive. Close it like a pouch and tie it with a strip of bijao.\nBoil the juanes in salted water for about 40 minutes. Serve with plantain and cocona chili sauce.",
+        "photos": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Juane.JPG/1920px-Juane.JPG | Juane envuelto en hoja de bijao · Dtarazona · Public domain · Wikimedia Commons\nhttps://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Juane%2C_plato_emblema_de_la_selva_del_Per%C3%BA.jpg/1920px-Juane%2C_plato_emblema_de_la_selva_del_Per%C3%BA.jpg | Juane abierto, listo para comer · Neil Vega Murrieta · CC BY-SA 2.0 · Wikimedia Commons"
+      },
+      "tacacho-con-cecina": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Tacacho_con_cecina.jpg/1920px-Tacacho_con_cecina.jpg",
+        "image_credit": "Tacacho con cecina en un restaurante de Iquitos · Mayimbú · CC BY-SA 4.0 · Wikimedia Commons",
+        "recipe_time": "40 min",
+        "recipe_serves": "4 personas",
+        "ingredients_es": "4 plátanos verdes (bellacos)\n150 g de manteca de cerdo o chicharrón picado\n600 g de cecina\nSal al gusto\nAceite para freír",
+        "ingredients_en": "4 green plantains (bellaco)\n150 g pork lard or chopped pork crackling\n600 g cecina (smoked pork)\nSalt to taste\nOil for frying",
+        "steps_es": "Pela los plátanos y ásalos a la parrilla o al carbón hasta que estén dorados por fuera y suaves por dentro.\nMachaca los plátanos calientes en un batán o con un mortero.\nAgrega la manteca o el chicharrón picado y la sal, y amasa hasta integrar.\nForma bolas del tamaño de un puño: eso es el tacacho.\nFríe la cecina en poco aceite hasta que dore por ambos lados.\nSirve el tacacho con la cecina, chorizo regional si tienes, y un jugo de la zona.",
+        "steps_en": "Peel the plantains and grill them over charcoal until golden outside and soft inside.\nMash the hot plantains in a stone mortar.\nAdd the lard or chopped crackling and the salt, and knead until combined.\nShape fist-sized balls: that's tacacho.\nFry the cecina in a little oil until golden on both sides.\nServe the tacacho with the cecina, regional chorizo if you have it, and a local juice.",
+        "photos": "https://upload.wikimedia.org/wikipedia/commons/8/81/Cecina_con_tacacho.jpg | Cecina con tacacho y ensalada · HugoMon · CC BY-SA 3.0 · Wikimedia Commons\nhttps://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Tacacho_y_cecina.jpg/1920px-Tacacho_y_cecina.jpg | Tacacho mixto con cecina · vivir_de_ilusiones · CC BY 2.0 · Wikimedia Commons"
+      },
+      "patarashca": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Patarashca_en_hoja_de_bijao.jpg/1920px-Patarashca_en_hoja_de_bijao.jpg",
+        "image_credit": "Patarashca en hoja de bijao, plato del pueblo shipibo-konibo · Raninbima05 · CC BY-SA 4.0 · Wikimedia Commons",
+        "recipe_time": "45 min",
+        "recipe_serves": "4 personas",
+        "ingredients_es": "4 pescados de río (doncella, boquichico o tilapia)\n1 cebolla en tiras\n2 tomates en tiras\n2 ajíes dulces\n4 dientes de ajo molidos\nSachaculantro picado\nSal, comino y un poco de palillo\n8 hojas de bijao",
+        "ingredients_en": "4 river fish (doncella, boquichico or tilapia)\n1 onion, sliced\n2 tomatoes, sliced\n2 sweet chilies\n4 garlic cloves, crushed\nChopped wild coriander\nSalt, cumin and a little palillo\n8 bijao leaves",
+        "steps_es": "Limpia el pescado, haz cortes a los lados y sazónalo con ajo, sal, comino y palillo.\nMezcla la cebolla, el tomate, el ají y el sachaculantro.\nPon cada pescado sobre dos hojas de bijao y cúbrelo con la mezcla.\nEnvuélvelo bien y amarra las puntas con tiras de la misma hoja.\nÁsalo a la parrilla unos 20 a 25 minutos, volteando a la mitad. El pescado se cocina en su propio vapor.\nÁbrelo en la mesa y sírvelo con plátano o yuca sancochada.",
+        "steps_en": "Clean the fish, score the sides and season with garlic, salt, cumin and palillo.\nMix the onion, tomato, chili and wild coriander.\nPlace each fish on two bijao leaves and cover it with the mix.\nWrap it tightly and tie the ends with strips of the same leaf.\nGrill for 20 to 25 minutes, turning halfway. The fish cooks in its own steam.\nOpen it at the table and serve with boiled plantain or cassava."
+      },
+      "inchicapi": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Inchicapi%2C_comida_t%C3%ADpica_de_la_selva_peruana.jpg/1920px-Inchicapi%2C_comida_t%C3%ADpica_de_la_selva_peruana.jpg",
+        "image_credit": "Inchicapi servido con yuca · Neil Vega Murrieta · CC BY-SA 2.0 · Wikimedia Commons",
+        "recipe_time": "1 h 30 min",
+        "recipe_serves": "6 personas",
+        "ingredients_es": "1 gallina regional en presas\n250 g de maní crudo, tostado y molido\n1/2 taza de harina de maíz\n500 g de yuca en trozos\n1 cebolla y 4 dientes de ajo\nSachaculantro, comino y sal\n2 litros de agua",
+        "ingredients_en": "1 free-range hen, in pieces\n250 g raw peanuts, toasted and ground\n1/2 cup cornmeal\n500 g cassava, in chunks\n1 onion and 4 garlic cloves\nWild coriander, cumin and salt\n2 litres water",
+        "steps_es": "Hierve la gallina en el agua con sal hasta que esté suave, unos 50 minutos.\nAparte, dora la cebolla y el ajo con comino.\nDisuelve el maní molido y la harina de maíz en un poco de caldo frío para que no se formen grumos.\nAgrega el aderezo y la mezcla de maní a la olla, moviendo seguido.\nSuma la yuca y cocina hasta que esté suave y la sopa espese.\nTermina con sachaculantro picado y sirve caliente.",
+        "steps_en": "Boil the hen in salted water until tender, about 50 minutes.\nSeparately, sauté the onion and garlic with cumin.\nDissolve the ground peanuts and cornmeal in a little cold broth so no lumps form.\nAdd the sauté and the peanut mix to the pot, stirring often.\nAdd the cassava and cook until soft and the soup thickens.\nFinish with chopped wild coriander and serve hot.",
+        "source": "https://www.infobae.com/peru/2026/10/09/receta-de-inchicapi-amazonico/",
+        "source_name": "Infobae · Receta de inchicapi amazónico",
+        "photos": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Preparaci%C3%B3n_Inchicapi.jpg/1920px-Preparaci%C3%B3n_Inchicapi.jpg | Inchicapi en preparación · Neil Vega Murrieta · CC BY-SA 2.0 · Wikimedia Commons"
+      },
+      "masato-aguajina-y-chapo": {
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Aguajina.JPG/1920px-Aguajina.JPG",
+        "image_credit": "Aguajina, refresco de aguaje · Dtarazona · CC BY-SA 4.0 · Wikimedia Commons",
+        "recipe_time": "30 min",
+        "recipe_serves": "1 jarra de aguajina",
+        "ingredients_es": "1 kg de aguaje maduro\n2 litros de agua\nAzúcar al gusto\nHielo",
+        "ingredients_en": "1 kg ripe aguaje\n2 litres water\nSugar to taste\nIce",
+        "steps_es": "Remoja los aguajes en agua tibia unos 20 minutos para que la cáscara se ablande.\nPélalos y raspa la pulpa amarilla con una cuchara.\nMezcla la pulpa con el agua y frota con las manos o licúa sin romper la pepa.\nCuela, endulza al gusto y sirve bien helada.\nPara el chapo: hierve plátanos maduros, licúalos con su agua, canela y clavo, y sírvelo tibio o frío.",
+        "steps_en": "Soak the aguaje in warm water for about 20 minutes to soften the skin.\nPeel them and scrape off the yellow pulp with a spoon.\nMix the pulp with the water and rub by hand or blend without breaking the seed.\nStrain, sweeten to taste and serve very cold.\nFor chapo: boil ripe plantains, blend them with their water, cinnamon and clove, and serve warm or cold.",
+        "photos": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Masato_%287809409842%29.jpg/1920px-Masato_%287809409842%29.jpg | Masato servido en una comunidad amazónica · Asier Solana Bermejo · CC BY-SA 2.0 · Wikimedia Commons"
+      }
+    }
+  },
+  "nuevos": {
+    "gastronomia": [
+      {
+        "slug": "suri",
+        "type": "gastronomia",
+        "name": "Suri",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Iquitos_Gegrillte_Maden.JPG/1920px-Iquitos_Gegrillte_Maden.JPG",
+        "image_credit": "Suri a la parrilla en brochetas · Architekturbüro Jaensch · CC BY-SA 3.0 · Wikimedia Commons",
+        "location": "Mercados de Pucallpa",
+        "photos": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Suri_a_la_parrilla.jpg/1920px-Suri_a_la_parrilla.jpg | Suri asado en la parrilla · Gustavo.perez.mora · CC0 · Wikimedia Commons",
+        "summary_es": "La larva del gorgojo de la palmera de aguaje, asada en palito. El bocado exótico más famoso de la Amazonía peruana.",
+        "summary_en": "The palm-weevil grub that grows in aguaje palms, grilled on skewers. The most famous exotic bite of the Peruvian Amazon.",
+        "body_es": "El suri es la larva de un gorgojo que crece dentro de los troncos de la palmera de aguaje. Se alimenta de la médula de la palmera, por eso tiene un sabor graso e intenso.\n\nSe vende asado en brochetas en los mercados de Pucallpa y de Belén, en Iquitos, y suele acompañarse con plátano o yuca. Slow Food lo incluye en su Arca del Gusto, la lista de alimentos tradicionales que vale la pena proteger.\n\nPara sacarlo hay que derribar palmeras de aguaje, así que conviene comprarlo a vendedores que trabajen con troncos ya caídos o con aguajales manejados.",
+        "body_en": "Suri is the grub of a weevil that grows inside the trunks of the aguaje palm. It feeds on the palm's pith, which gives it a rich, fatty flavour.\n\nIt is sold grilled on skewers in the markets of Pucallpa and Belén in Iquitos, usually with plantain or cassava. Slow Food lists it in its Ark of Taste, the catalogue of traditional foods worth protecting.\n\nHarvesting it means felling aguaje palms, so it is best bought from vendors who work with fallen trunks or managed palm groves.",
+        "tip_es": "Pruébalo bien asado y crocante por fuera: es como se come en el mercado.",
+        "tip_en": "Try it well grilled and crisp outside: that's how the market serves it.",
+        "recipe_time": "30 min",
+        "recipe_serves": "4 brochetas",
+        "ingredients_es": "20 suris frescos\n3 dientes de ajo molidos\nSal y comino\nJugo de 1 limón\nPalitos de brocheta",
+        "ingredients_en": "20 fresh suri grubs\n3 garlic cloves, crushed\nSalt and cumin\nJuice of 1 lime\nSkewer sticks",
+        "steps_es": "Lava bien los suris en agua con un poco de limón.\nSazónalos con ajo, sal y comino y déjalos reposar unos 20 minutos.\nEnsártalos en los palitos, unos cinco por brocheta.\nÁsalos a la parrilla hasta que suelten su grasa y queden dorados y crocantes.\nSírvelos calientes con plátano asado o yuca sancochada.",
+        "steps_en": "Wash the grubs well in water with a little lime.\nSeason with garlic, salt and cumin and let them rest about 20 minutes.\nThread them onto the skewers, about five each.\nGrill until they release their fat and turn golden and crisp.\nServe hot with grilled plantain or boiled cassava.",
+        "source": "https://www.fondazioneslowfood.com/en/ark-of-taste-slow-food/suri/",
+        "source_name": "Slow Food · Arca del Gusto"
+      },
+      {
+        "slug": "timbuche-de-carachama",
+        "type": "gastronomia",
+        "name": "Timbuche de carachama",
+        "image": "https://upload.wikimedia.org/wikipedia/commons/1/12/Caldo_de_carachama.jpg",
+        "image_credit": "Caldo de carachama · Eslenmunayri · CC BY-SA 4.0 · Wikimedia Commons",
+        "location": "Mercados y restaurantes de Pucallpa",
+        "summary_es": "Una sopa de río hecha con carachama, el pez acorazado de la Amazonía. Simple, caliente y muy pedida en los mercados de Pucallpa.",
+        "summary_en": "A river soup made with carachama, the Amazon's armoured catfish. Simple, hot and a favourite in Pucallpa's markets.",
+        "body_es": "La carachama es un pez de agua dulce con el cuerpo cubierto de placas duras. Su carne es blanca y suave, y se cocina entera.\n\nEl timbuche, también llamado chilcano, es la forma más sencilla de comerla: un caldo con cebolla, tomate regional, ajo y sachaculantro. En el mercado de Pucallpa es de los platos preferidos.",
+        "body_en": "Carachama is a freshwater fish covered in hard plates. Its meat is white and tender, and it is cooked whole.\n\nTimbuche, also called chilcano, is the simplest way to eat it: a broth with onion, regional tomato, garlic and wild coriander. It is one of the favourite dishes at Pucallpa's market.",
+        "tip_es": "Se come con las manos: abre la coraza por el vientre y saca la carne.",
+        "tip_en": "Eat it with your hands: open the shell along the belly and pull out the meat.",
+        "recipe_time": "35 min",
+        "recipe_serves": "4 personas",
+        "ingredients_es": "6 carachamas\n2 litros de agua\n1 cebolla en trozos\n2 tomates regionales\n4 dientes de ajo\nSachaculantro y sal\nAjí charapita (opcional)",
+        "ingredients_en": "6 carachamas\n2 litres water\n1 onion, in chunks\n2 regional tomatoes\n4 garlic cloves\nWild coriander and salt\nCharapita chili (optional)",
+        "steps_es": "Lava muy bien las carachamas, frotando la coraza con un cepillo.\nHierve el agua con la cebolla, el tomate, el ajo y la sal.\nAgrega las carachamas enteras y cocina a fuego medio unos 20 minutos.\nApaga, añade abundante sachaculantro picado y deja reposar dos minutos.\nSirve caliente con plátano sancochado y ají charapita aparte.",
+        "steps_en": "Wash the carachamas very well, scrubbing the shell with a brush.\nBoil the water with the onion, tomato, garlic and salt.\nAdd the whole carachamas and cook over medium heat for about 20 minutes.\nTurn off the heat, add plenty of chopped wild coriander and let it rest two minutes.\nServe hot with boiled plantain and charapita chili on the side.",
+        "source": "https://trome.com/actualidad/nacional/pucallpa-chilcano-de-carachama-es-el-preferido-de-los-comensales-por-sus-alto-contenido-de-vitaminas-y-minerales-imp-noticia/",
+        "source_name": "Trome"
+      },
+      {
+        "slug": "chicharron-de-paiche",
+        "type": "gastronomia",
+        "name": "Chicharrón de paiche",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Chicharr%C3%B3n_de_paiche.jpg/1920px-Chicharr%C3%B3n_de_paiche.jpg",
+        "image_credit": "Chicharrón de paiche con yuca frita y ensalada · LilaPanquecito · CC BY-SA 4.0 · Wikimedia Commons",
+        "location": "Restaurantes de Pucallpa y Yarinacocha",
+        "summary_es": "Trozos del pez más grande de la Amazonía, fritos y crocantes, con yuca frita y ensalada. Ucayali es una de las regiones que más paiche cría.",
+        "summary_en": "Crispy fried pieces of the Amazon's largest fish, with fried cassava and salad. Ucayali is one of the regions that farms the most paiche.",
+        "body_es": "El paiche puede superar los dos metros de largo. Su carne es blanca, firme y casi sin espinas, ideal para freír.\n\nUcayali es la segunda región que más paiche produce en el Perú, después de Loreto, con más de 140 toneladas al año y más de 30 empresas de crianza, muchas en Yarinacocha, Manantay y Campo Verde.",
+        "body_en": "Paiche can grow longer than two metres. Its meat is white, firm and almost boneless, perfect for frying.\n\nUcayali is Peru's second-largest paiche producer after Loreto, with over 140 tonnes a year and more than 30 farming companies, many in Yarinacocha, Manantay and Campo Verde.",
+        "tip_es": "Pide paiche de crianza: así cuidas a la especie en los ríos.",
+        "tip_en": "Ask for farmed paiche: it helps protect the species in the wild.",
+        "recipe_time": "30 min",
+        "recipe_serves": "4 personas",
+        "ingredients_es": "800 g de filete de paiche\n3 dientes de ajo molidos\nJugo de 2 limones\n1 taza de harina o chuño\nSal, pimienta y comino\nAceite para freír\nYuca frita y ensalada para acompañar",
+        "ingredients_en": "800 g paiche fillet\n3 garlic cloves, crushed\nJuice of 2 limes\n1 cup flour or potato starch\nSalt, pepper and cumin\nOil for frying\nFried cassava and salad to serve",
+        "steps_es": "Corta el paiche en trozos medianos.\nMarínalo con ajo, limón, sal, pimienta y comino unos 15 minutos.\nPasa cada trozo por la harina y sacude el exceso.\nFríe en aceite bien caliente hasta que esté dorado y crocante.\nEscurre sobre papel y sirve con yuca frita, ensalada y salsa criolla.",
+        "steps_en": "Cut the paiche into medium pieces.\nMarinate with garlic, lime, salt, pepper and cumin for about 15 minutes.\nDredge each piece in the flour and shake off the excess.\nFry in very hot oil until golden and crisp.\nDrain on paper and serve with fried cassava, salad and onion relish.",
+        "source": "https://agraria.pe/index.php/noticias/estudian-la-diversidad-del-paiche-en-la-region-ucayali-para--40792",
+        "source_name": "Agraria.pe"
+      },
+      {
+        "slug": "camu-camu",
+        "type": "gastronomia",
+        "name": "Camu camu",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Camu_camu.jpg/1920px-Camu_camu.jpg",
+        "image_credit": "Arbusto de camu camu con frutos · Gavidia Briceño Hela Dianira · CC0 · Wikimedia Commons",
+        "location": "Orillas de ríos y cochas de Ucayali",
+        "summary_es": "Una fruta ácida de las orillas inundables de la Amazonía, famosa por su altísimo contenido de vitamina C. Se toma en refresco.",
+        "summary_en": "A sour fruit from the Amazon's flooded riverbanks, famous for its very high vitamin C content. Drunk as a juice.",
+        "body_es": "El camu camu crece en arbustos a orillas de ríos y lagunas que se inundan cada año. Su fruto es pequeño, rojo violáceo y muy ácido.\n\nEstá entre las frutas con más vitamina C del mundo, por eso se usa en refrescos, helados y néctares.",
+        "body_en": "Camu camu grows on shrubs along rivers and lagoons that flood every year. Its fruit is small, reddish-purple and very sour.\n\nIt is among the fruits richest in vitamin C in the world, so it is used in juices, ice creams and nectars.",
+        "recipe_time": "10 min",
+        "recipe_serves": "1 jarra",
+        "ingredients_es": "250 g de camu camu\n1,5 litros de agua fría\nAzúcar o miel al gusto\nHielo",
+        "ingredients_en": "250 g camu camu\n1.5 litres cold water\nSugar or honey to taste\nIce",
+        "steps_es": "Lava bien los frutos.\nLicúalos con medio litro de agua, sin moler demasiado las pepas.\nCuela y agrega el resto del agua.\nEndulza al gusto y sirve con hielo de inmediato, para que no pierda la vitamina C.",
+        "steps_en": "Wash the fruit well.\nBlend with half a litre of water without grinding the seeds too much.\nStrain and add the rest of the water.\nSweeten to taste and serve with ice right away so it keeps its vitamin C.",
+        "source": "https://en.wikipedia.org/wiki/Myrciaria_dubia",
+        "source_name": "Wikipedia · Myrciaria dubia"
+      }
+    ]
+  }
+}

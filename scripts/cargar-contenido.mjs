@@ -7,7 +7,7 @@ import fs from "node:fs";
 import { randomUUID } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
 
-const C = JSON.parse(fs.readFileSync(new URL("./contenido-verificado.json", import.meta.url)));
+const C = JSON.parse(fs.readFileSync(new URL(process.argv[2] ? `./${process.argv[2]}` : "./contenido-verificado.json", import.meta.url)));
 const now = new Date().toISOString();
 const resourceOf = (k) => (k === "cultura" || k === "gastronomia" ? "lugares" : k);
 const fresh = (it) => ({ status: "publicado", ...it, verified_at: C.revisado, id: randomUUID(), createdAt: now, updatedAt: now });
