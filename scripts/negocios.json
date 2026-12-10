@@ -7,8 +7,8 @@
         "category": "cafe",
         "plan": "gratuita",
         "listed": true,
-        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Cafe_pasado_14062011.jpg/1920px-Cafe_pasado_14062011.jpg",
-        "image_credit": "Foto referencial: taza de café pasado · Dtarazona · CC BY-SA 3.0 · Wikimedia Commons",
+        "image": "",
+        "image_credit": "",
         "slug": "manu-cafe-inmaculada",
         "name": "Manu Café · Inmaculada",
         "address": "Jr. Inmaculada 590, centro de Pucallpa",
@@ -20,14 +20,15 @@
         "highlights_en": "Specialty coffee from Atalaya (Ucayali) and Villa Rica\nFilter coffee, espresso and cold drinks\nDesserts, cakes, sandwiches and burgers\nOther shops: facing the Main Square and at Real Plaza Pucallpa\nOpens from 8:00 a.m. (check the day's hours)",
         "website": "https://www.facebook.com/ManuCafePeru/",
         "source": "https://inforegion.pe/manu-cafe-sabor-esfuerzo-y-expansion-en-la-industria-cafetalera/",
-        "source_name": "Inforegión"
+        "source_name": "Inforegión",
+        "photos_link": "https://www.facebook.com/ManuCafePeru/"
       },
       {
         "category": "cafe",
         "plan": "gratuita",
         "listed": true,
-        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Cafe_pasado_14062011.jpg/1920px-Cafe_pasado_14062011.jpg",
-        "image_credit": "Foto referencial: taza de café pasado · Dtarazona · CC BY-SA 3.0 · Wikimedia Commons",
+        "image": "",
+        "image_credit": "",
         "slug": "prissma-cafe",
         "name": "Prissma Café",
         "address": "Av. Centenario 124, 2.º piso (frente a la estatua del Paichetero)",
@@ -41,14 +42,15 @@
         "highlights_en": "Specialty coffee and cold brew\nPassion-fruit cheesecake and Amazon-fusion desserts\nWork-friendly: WiFi and outlets\nDelivery",
         "website": "https://prissmacafe.vercel.app/",
         "source": "https://prissmacafe.vercel.app/",
-        "source_name": "Prissma Café (sitio oficial)"
+        "source_name": "Prissma Café (sitio oficial)",
+        "photos_link": "https://www.instagram.com/prissmacafe_pucallpa/"
       },
       {
         "category": "cafe",
         "plan": "gratuita",
         "listed": true,
-        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Cafe_pasado_14062011.jpg/1920px-Cafe_pasado_14062011.jpg",
-        "image_credit": "Foto referencial: taza de café pasado · Dtarazona · CC BY-SA 3.0 · Wikimedia Commons",
+        "image": "",
+        "image_credit": "",
         "slug": "el-kuraka-cafe",
         "name": "El Kuraka Café",
         "address": "Jr. Zavala 647, a media cuadra de los bancos de Jr. 7 de Junio",
@@ -59,14 +61,15 @@
         "highlights_es": "Café con ambientación amazónica\nTienda de productos de la selva\nSala de exposición de arte",
         "highlights_en": "Café with Amazon-themed decor\nShop of jungle products\nArt exhibition room",
         "source": "https://sites.google.com/view/amazonworldperu-manual/servicios-turisticos/cafes-y-fuentes-de-soda",
-        "source_name": "Amazon World · Guía de cafés"
+        "source_name": "Amazon World · Guía de cafés",
+        "photos_link": ""
       },
       {
         "category": "cafe",
         "plan": "gratuita",
         "listed": true,
-        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Cafe_pasado_14062011.jpg/1920px-Cafe_pasado_14062011.jpg",
-        "image_credit": "Foto referencial: taza de café pasado · Dtarazona · CC BY-SA 3.0 · Wikimedia Commons",
+        "image": "",
+        "image_credit": "",
         "slug": "senor-cafe-pucallpa",
         "name": "Señor Café",
         "address": "Jr. Inmaculada 697, Callería",
@@ -77,7 +80,8 @@
         "highlights_es": "Café y repostería casera\nCheesecake de arándanos\nTorta de chocolate",
         "highlights_en": "Coffee and homemade pastries\nBlueberry cheesecake\nChocolate cake",
         "source": "https://www.tripadvisor.com/Restaurant_Review-g779474-d23742689-Reviews-Senor_Cafe_Pucallpa-Pucallpa_Ucayali_Region.html",
-        "source_name": "Tripadvisor"
+        "source_name": "Tripadvisor",
+        "photos_link": "https://www.tripadvisor.com/Restaurant_Review-g779474-d23742689-Reviews-Senor_Cafe_Pucallpa-Pucallpa_Ucayali_Region.html"
       },
       {
         "slug": "nella-cafe",
@@ -85,8 +89,8 @@
         "category": "cafe",
         "plan": "gratuita",
         "listed": true,
-        "image": "/fotos/plaza-armas-dia.webp",
-        "image_credit": "Foto referencial: la Plaza de Armas, frente al café",
+        "image": "",
+        "image_credit": "",
         "address": "Jr. Tarapacá 679, frente a la Plaza de Armas",
         "summary_es": "Un café frente a la Plaza de Armas, elogiado por su café pasado que recuerda a los desayunos familiares de Pucallpa.",
         "summary_en": "A café facing the Main Square, praised for its drip coffee that brings back Pucallpa family breakfasts.",
@@ -95,7 +99,8 @@
         "highlights_es": "Café pasado al estilo de casa\nVista a la Plaza de Armas\nDesayunos",
         "highlights_en": "Home-style drip coffee\nView of the Main Square\nBreakfasts",
         "source": "https://www.tripadvisor.com/Restaurant_Review-g779474-d27606880-Reviews-Nella_Cafe-Pucallpa_Ucayali_Region.html",
-        "source_name": "Tripadvisor"
+        "source_name": "Tripadvisor",
+        "photos_link": "https://www.tripadvisor.com/Restaurant_Review-g779474-d27606880-Reviews-Nella_Cafe-Pucallpa_Ucayali_Region.html"
       },
       {
         "slug": "heladeria-stefano",
@@ -103,8 +108,8 @@
         "category": "cafe",
         "plan": "gratuita",
         "listed": true,
-        "image": "/fotos/plaza-armas-fuente.webp",
-        "image_credit": "Foto referencial: la Plaza de Armas de noche",
+        "image": "",
+        "image_credit": "",
         "address": "Plaza de Armas de Pucallpa",
         "summary_es": "Helados artesanales con frutas de la zona, en plena Plaza de Armas. Una bola cuesta alrededor de 4 soles.",
         "summary_en": "Artisanal ice cream made with local fruit, right on the Main Square. A scoop costs around 4 soles.",
@@ -113,7 +118,8 @@
         "highlights_es": "Helados artesanales de frutas amazónicas\nAlrededor de S/ 4 la bola\nIdeal para el paseo nocturno por la plaza",
         "highlights_en": "Artisanal ice cream from Amazon fruit\nAround S/ 4 a scoop\nPerfect for an evening stroll around the square",
         "source": "https://wanderlog.com/place/details/2920328/heladería-stefano",
-        "source_name": "Wanderlog"
+        "source_name": "Wanderlog",
+        "photos_link": "https://wanderlog.com/place/details/2920328/heladería-stefano"
       },
       {
         "slug": "real-plaza-pucallpa",

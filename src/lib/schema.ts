@@ -74,6 +74,7 @@ export const resources: Record<ResourceKey, { label: string; singular: string; f
       { name: "source", label: "Fuente (enlace)", type: "url", help: "Dónde se confirmó la información. Con fuente se muestra el sello «Verificado»." },
       { name: "source_name", label: "Nombre de la fuente", type: "text" },
       { name: "verified_at", label: "Verificado el", type: "date" },
+      { name: "photos_link", label: "Enlace a sus fotos", type: "url", help: "Su Instagram, Facebook o página de reseñas, mientras no haya fotos propias." },
       { name: "listed", label: "Ficha preparada por Vive Pucallpa (el negocio aún no la reclama)", type: "checkbox" },
       { name: "verified", label: "Datos verificados", type: "checkbox" },
       { name: "sample", label: "Es un ejemplo (no es un negocio real)", type: "checkbox" },

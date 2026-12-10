@@ -1951,3 +1951,10 @@ button, a, summary, [role="button"] { -webkit-touch-callout: none; }
 .bclaim p { font-size: 14px; line-height: 1.5; color: var(--carbon); margin-top: 4px; }
 .bclaim__btn { display: inline-flex; margin-top: 12px; height: 38px; align-items: center; padding: 0 16px; border-radius: 999px; background: var(--carbon); color: var(--arena); font-size: 13.5px; font-weight: 700; }
 @media (max-width: 860px) { .detail { grid-template-columns: 1fr; } }
+
+/* ---------- Negocio sin fotos propias ---------- */
+.nophoto { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; color: var(--arena); background: radial-gradient(120% 90% at 20% 10%, rgba(232, 197, 109, 0.32), transparent 55%), radial-gradient(90% 80% at 90% 100%, rgba(230, 138, 69, 0.35), transparent 60%), linear-gradient(150deg, #1d5a47, #174c3c 55%, #10362b); }
+.nophoto__mono { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 28px; font-family: var(--f-display); font-size: 34px; font-weight: 800; letter-spacing: -0.03em; background: rgba(242, 235, 221, 0.12); box-shadow: inset 0 0 0 1px rgba(242, 235, 221, 0.18); }
+.nophoto__label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(242, 235, 221, 0.75); }
+.phero__img--none { background: radial-gradient(90% 70% at 15% 20%, rgba(232, 197, 109, 0.28), transparent 60%), radial-gradient(80% 70% at 95% 90%, rgba(230, 138, 69, 0.32), transparent 60%), linear-gradient(150deg, #1d5a47, #174c3c 55%, #0f3328); }
+.bphotos p { font-size: 14px; line-height: 1.5; color: var(--carbon); margin-top: 4px; }

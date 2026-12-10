@@ -236,6 +236,10 @@ const es = {
     listedTitle: "¿Es tu negocio?",
     listedText: "Armamos esta ficha con información pública. Reclámala gratis y actualiza tus fotos, horario y WhatsApp.",
     claim: "Reclamar mi negocio",
+    noPhoto: "Fotos del local muy pronto",
+    photosTitle: "Fotos del local",
+    photosText: "Solo mostramos fotos propias del negocio o con permiso. Mientras tanto, mira las suyas en sus canales oficiales.",
+    photosLink: "Ver sus fotos",
     whatsapp: "WhatsApp",
   },
   plans: {
@@ -566,6 +570,10 @@ const en: Dict = {
     listedTitle: "Is this your business?",
     listedText: "We built this page from public information. Claim it for free and update your photos, hours and WhatsApp.",
     claim: "Claim my business",
+    noPhoto: "Photos of the place coming soon",
+    photosTitle: "Photos of the place",
+    photosText: "We only show the business's own photos or ones we have permission to use. Meanwhile, see theirs on their official channels.",
+    photosLink: "See their photos",
     whatsapp: "WhatsApp",
   },
   plans: {

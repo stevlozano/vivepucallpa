@@ -1,0 +1,38 @@
+{
+  "revisado": "2026-12-10",
+  "actualizar": {
+    "marcas": {
+      "manu-cafe-inmaculada": {
+        "image": "",
+        "image_credit": "",
+        "photos_link": "https://www.facebook.com/ManuCafePeru/"
+      },
+      "prissma-cafe": {
+        "image": "",
+        "image_credit": "",
+        "photos_link": "https://www.instagram.com/prissmacafe_pucallpa/"
+      },
+      "el-kuraka-cafe": {
+        "image": "",
+        "image_credit": "",
+        "photos_link": ""
+      },
+      "senor-cafe-pucallpa": {
+        "image": "",
+        "image_credit": "",
+        "photos_link": "https://www.tripadvisor.com/Restaurant_Review-g779474-d23742689-Reviews-Senor_Cafe_Pucallpa-Pucallpa_Ucayali_Region.html"
+      },
+      "nella-cafe": {
+        "image": "",
+        "image_credit": "",
+        "photos_link": "https://www.tripadvisor.com/Restaurant_Review-g779474-d27606880-Reviews-Nella_Cafe-Pucallpa_Ucayali_Region.html"
+      },
+      "heladeria-stefano": {
+        "image": "",
+        "image_credit": "",
+        "photos_link": "https://wanderlog.com/place/details/2920328/heladería-stefano"
+      }
+    }
+  },
+  "nuevos": {}
+}

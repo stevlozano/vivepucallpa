@@ -17,11 +17,11 @@ import { registerBusiness, type RegisterState } from "@/app/actions";
 type PageKey = "explorar" | "gastronomia" | "vivir" | "cultura" | "eventos" | "marcas" | "empresas";
 
 /* ---------- Encabezado de cada página: foto que se aleja al bajar ---------- */
-export function PageHero({ page, img, title, lead, kicker, children }: { page?: PageKey; img?: string; title?: string; lead?: string; kicker?: string; children?: React.ReactNode }) {
+export function PageHero({ page, img, title, lead, kicker, children }: { page?: PageKey; img?: string | null; title?: string; lead?: string; kicker?: string; children?: React.ReactNode }) {
   const { t } = useLang();
   const ref = useRef<HTMLElement>(null);
   const copy = page ? t.pages[page] : null;
-  const src = img ?? (copy ? photo(copy.img).src : "/fotos/mirador-puerto-callao.webp");
+  const src = img === null ? null : (img ?? (copy ? photo(copy.img).src : "/fotos/mirador-puerto-callao.webp"));
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const p = useSpring(scrollYProgress, { stiffness: 80, damping: 22 });
   const scale = useTransform(p, [0, 1], [1.05, 1.2]);
@@ -31,8 +31,8 @@ export function PageHero({ page, img, title, lead, kicker, children }: { page?: 
   return (
     <section className="phero" ref={ref}>
       <motion.div className="phero__frame" style={{ borderBottomLeftRadius: radius, borderBottomRightRadius: radius }}>
-        <motion.div className="phero__img" style={{ scale }}>
-          <Image src={src} alt="" fill priority sizes="100vw" style={{ objectFit: "cover" }} />
+        <motion.div className={src ? "phero__img" : "phero__img phero__img--none"} style={{ scale }}>
+          {src && <Image src={src} alt="" fill priority sizes="100vw" style={{ objectFit: "cover" }} />}
         </motion.div>
         <div className="phero__shade" />
         <motion.div className="container phero__in" style={{ y }}>
@@ -263,7 +263,11 @@ export function BrandCard({ b, lang, t }: { b: Item; lang: "es" | "en"; t: Dict 
     <motion.article className="biz" whileHover={{ y: -8 }} transition={{ duration: 0.5, ease }}>
       <Link href={`/marcas/${b.slug}`} className="biz__link">
         <div className="biz__photo">
-          <Image src={imageSrc(b.image)} unoptimized={isRemote(b.image)} alt={b.name as string} fill sizes="(max-width: 860px) 100vw, 33vw" style={{ objectFit: "cover" }} />
+          {b.image ? (
+            <Image src={imageSrc(b.image)} unoptimized={isRemote(b.image)} alt={b.name as string} fill sizes="(max-width: 860px) 100vw, 33vw" style={{ objectFit: "cover" }} />
+          ) : (
+            <NoPhoto name={String(b.name)} label={t.directory.noPhoto} />
+          )}
           {b.plan === "premium" && <span className="biz__plan">Premium</span>}
         </div>
         <div className="biz__body">
@@ -283,6 +287,18 @@ export function BrandCard({ b, lang, t }: { b: Item; lang: "es" | "en"; t: Dict 
   );
 }
 
+/** Negocio sin fotos propias todavía: un panel con su nombre, nunca una foto que no es del local. */
+function NoPhoto({ name, label }: { name: string; label: string }) {
+  const words = name.replace(/[·|].*$/, "").trim().split(/\s+/);
+  const mono = (words[0]?.[0] ?? "") + (words[1]?.[0] ?? "");
+  return (
+    <div className="nophoto" aria-label={label}>
+      <span className="nophoto__mono">{mono.toUpperCase()}</span>
+      <span className="nophoto__label">{label}</span>
+    </div>
+  );
+}
+
 /* ---------- Ficha de una marca (su mini página web) ---------- */
 export function BrandDetail({ b, related }: { b: Item; related: Item[] }) {
   const { t, lang } = useLang();
@@ -299,7 +315,7 @@ export function BrandDetail({ b, related }: { b: Item; related: Item[] }) {
         : "";
   return (
     <>
-      <PageHero img={imageSrc(b.image)} kicker={cat} title={b.name as string} lead={tr(b, "summary", lang)}>
+      <PageHero img={b.image ? imageSrc(b.image) : null} kicker={cat} title={b.name as string} lead={tr(b, "summary", lang)}>
         {wa && <Btn href={`https://wa.me/${wa}`} variant="achiote" arrow>{t.pages.contact}</Btn>}
         {maps && <Btn href={maps} external variant={wa ? "glass" : "achiote"} arrow={!wa}>{d.directions}</Btn>}
         {b.website && <Btn href={b.website as string} external variant="glass">{t.pages.website}</Btn>}
@@ -323,6 +339,13 @@ export function BrandDetail({ b, related }: { b: Item; related: Item[] }) {
             {b.address && <Reveal className="info"><span>{t.pages.address}</span><b>{b.address as string}</b>{maps && <a className="info__link" href={maps} target="_blank" rel="noreferrer">{d.directions} ↗</a>}</Reveal>}
             {b.hours && <Reveal className="info" delay={0.05}><span>{t.pages.hours}</span><b>{b.hours as string}</b></Reveal>}
             {b.english && <Reveal className="info" delay={0.1}><span>Idiomas</span><b>Español · English</b></Reveal>}
+            {!b.image && (
+              <Reveal className="info bphotos" delay={0.1}>
+                <span>{d.photosTitle}</span>
+                <p>{d.photosText}</p>
+                {b.photos_link && <a className="info__link" href={String(b.photos_link)} target="_blank" rel="noreferrer">{d.photosLink} ↗</a>}
+              </Reveal>
+            )}
             <Reveal delay={0.12}><VerifiedBox item={b} /></Reveal>
             {b.verified && !b.source && <Reveal className="info info--tip" delay={0.15}><span>{t.pages.verified}</span><b>✓ Vive Pucallpa</b></Reveal>}
             {b.listed && (
