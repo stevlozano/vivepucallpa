@@ -2,6 +2,7 @@ import { Ban, Users, UserCheck } from "lucide-react";
 import { listAccounts } from "@/lib/db";
 import { Card, CardHead, PageHeader, StatGrid, ago } from "@/components/admin/ui";
 import AccountActions from "@/components/admin/AccountActions";
+import { avatarOf } from "@/lib/avatars";
 
 export const dynamic = "force-dynamic";
 
@@ -31,17 +32,18 @@ export default async function Cuentas({ searchParams }: { searchParams: Promise<
           <ul className="vpa-rows">
             {items.map((a) => (
               <li key={a.id} className="vpa-row">
-                <span className="vpa-avatar">{a.name.trim()[0]?.toUpperCase()}</span>
+                <span className="vpa-avatar" style={avatarOf(a.avatar) ? { background: avatarOf(a.avatar)!.bg, fontSize: 20 } : undefined}>{avatarOf(a.avatar)?.emoji ?? a.name.trim()[0]?.toUpperCase()}</span>
                 <div className="vpa-row__main">
                   <b>{a.name}</b>
                   <span>
                     {a.email} · {a.kind === "residente" ? "residente" : "turista"}
                     {a.country ? ` · ${a.country}` : ""} · {a.saved.length} guardados · se unió {ago(a.createdAt)}
                     {a.lastLogin ? ` · último ingreso ${ago(a.lastLogin)}` : ""}
+                    {a.passkeys?.length ? ` · 🔒 huella activada` : ""}
                   </span>
                 </div>
                 <span className={`vchip-st ${a.status === "activa" ? "is-publicado" : "is-oculto"}`}>{a.status === "activa" ? "Activa" : "Suspendida"}</span>
-                <AccountActions id={a.id} name={a.name} status={a.status} />
+                <AccountActions id={a.id} name={a.name} status={a.status} keys={a.passkeys?.length ?? 0} />
               </li>
             ))}
           </ul>

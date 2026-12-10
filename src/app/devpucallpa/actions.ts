@@ -79,6 +79,13 @@ export async function setAccountStatus(id: string, status: "activa" | "bloqueada
   refresh();
 }
 
+/** Para quien perdió su celular: quita la verificación con huella (vuelve a entrar solo con contraseña). */
+export async function clearAccountPasskeys(id: string) {
+  await requireAdmin();
+  await updateAccount(id, { passkeys: [] });
+  refresh();
+}
+
 export async function deleteAccount(id: string) {
   await requireAdmin();
   await removeAccount(id);

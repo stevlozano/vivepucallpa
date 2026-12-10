@@ -9,7 +9,13 @@ import { useLang } from "./Providers";
 import Reveal, { ease } from "./Reveal";
 import { Heart } from "./Account";
 import { useInstall } from "./InstallApp";
+import { browserSupportsWebAuthn, startRegistration } from "@simplewebauthn/browser";
+import { AVATARS, avatarOf } from "@/lib/avatars";
 import {
+  passkeyAddOptions,
+  passkeyAddVerify,
+  passkeyRemove,
+  setAvatar,
   changeEmail,
   changePassword,
   deleteMyAccount,
@@ -20,7 +26,16 @@ import {
 } from "@/app/cuenta-actions";
 import { imageSrc, isRemote, tr, type Item } from "@/lib/schema";
 
-export type Me = { name: string; email: string; createdAt: string; kind?: string; country?: string; lang?: "es" | "en" };
+export type Me = {
+  name: string;
+  email: string;
+  createdAt: string;
+  kind?: string;
+  country?: string;
+  lang?: "es" | "en";
+  avatar?: string;
+  passkeys: { id: string; device: string; createdAt: string; lastUsed?: string }[];
+};
 type Saved = { kind: "eventos" | "noticias"; item: Item };
 
 /* ---------- Mi cuenta: portada, resumen, agenda y ajustes ---------- */
@@ -30,6 +45,8 @@ export function AccountHome({ user, saved }: { user: Me; saved: Saved[] }) {
   const m = a.me;
   const { canInstall, install } = useInstall();
   const [tab, setTab] = useState<"agenda" | "ajustes">("agenda");
+  const [picker, setPicker] = useState(false);
+  const pet = avatarOf(user.avatar);
   const since = new Date(user.createdAt).toLocaleDateString(lang === "es" ? "es-PE" : "en-US", { month: "long", year: "numeric" });
   const first = user.name.trim().split(/\s+/)[0] ?? "";
   const initials = user.name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("");
@@ -43,17 +60,31 @@ export function AccountHome({ user, saved }: { user: Me; saved: Saved[] }) {
           <Image src="/fotos/puerto-callao-aereo.webp" alt="" fill sizes="(max-width: 1200px) 100vw, 1200px" priority style={{ objectFit: "cover" }} />
           <div className="me__shade" />
           <div className="me__who">
-            <motion.span className="me__avatar" initial={{ scale: 0.6, rotate: -12, opacity: 0 }} animate={{ scale: 1, rotate: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.15 }}>
-              {initials}
-            </motion.span>
+            <motion.button
+              type="button"
+              className={`me__avatar ${pet ? "me__avatar--pet" : ""}`}
+              style={pet ? { background: pet.bg } : undefined}
+              onClick={() => setPicker(true)}
+              aria-label={m.avatarChange}
+              title={m.avatarChange}
+              initial={{ scale: 0.6, rotate: -12, opacity: 0 }}
+              animate={{ scale: 1, rotate: 0, opacity: 1 }}
+              whileHover={{ rotate: -4, scale: 1.04 }}
+              transition={{ type: "spring", stiffness: 260, damping: 18 }}
+            >
+              {pet ? <span className="me__emoji">{pet.emoji}</span> : initials}
+              <span className="me__avatarcam" aria-hidden><Ico d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z" /></span>
+            </motion.button>
             <div className="me__id">
               <p className="me__hello">{a.hello}, {first}</p>
               <h1>{user.name}</h1>
+              {pet && <p className="me__petname">{lang === "es" ? pet.es : pet.en}</p>}
               <ul className="me__chips">
                 <li className="me__chip me__chip--sol">{m.member}</li>
                 {user.kind && <li className="me__chip">{user.kind === "residente" ? a.resident : a.tourist}</li>}
                 {user.country && <li className="me__chip">{user.country}</li>}
                 <li className="me__chip">{a.since} {since}</li>
+                {user.passkeys.length > 0 && <li className="me__chip me__chip--safe"><Ico d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" /> {m.secTitle}</li>}
               </ul>
             </div>
           </div>
@@ -101,11 +132,12 @@ export function AccountHome({ user, saved }: { user: Me; saved: Saved[] }) {
         ))}
       </div>
 
-      <AnimatePresence mode="wait">
-        <motion.div key={tab} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35, ease }}>
-          {tab === "agenda" ? <Agenda saved={saved} /> : <Settings user={user} />}
-        </motion.div>
-      </AnimatePresence>
+      {/* Sin animación de salida: el contenido nuevo entra al instante y nunca queda la pantalla en blanco. */}
+      <motion.div key={tab} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease }}>
+        {tab === "agenda" ? <Agenda saved={saved} /> : <Settings user={user} onPickAvatar={() => setPicker(true)} />}
+      </motion.div>
+
+      <AvatarPicker open={picker} current={user.avatar} onClose={() => setPicker(false)} />
     </section>
   );
 }
@@ -181,7 +213,7 @@ function Agenda({ saved }: { saved: Saved[] }) {
 }
 
 /* ---------- Ajustes ---------- */
-function Settings({ user }: { user: Me }) {
+function Settings({ user, onPickAvatar }: { user: Me; onPickAvatar: () => void }) {
   const { t, lang, setLang } = useLang();
   const a = t.account;
   const m = a.me;
@@ -206,6 +238,16 @@ function Settings({ user }: { user: Me }) {
           <input type="hidden" name="ui" value={lang} />
           <input type="hidden" name="kind" value={kind} />
           <input type="hidden" name="lang" value={pref} />
+          <div className="me__fld me__fld--2">
+            <span>{m.avatarLabel}</span>
+            <button type="button" className="me__petrow" onClick={onPickAvatar}>
+              <span className="me__petmini" style={avatarOf(user.avatar) ? { background: avatarOf(user.avatar)!.bg } : undefined}>
+                {avatarOf(user.avatar)?.emoji ?? user.name.trim()[0]?.toUpperCase()}
+              </span>
+              <b>{avatarOf(user.avatar) ? (lang === "es" ? avatarOf(user.avatar)!.es : avatarOf(user.avatar)!.en) : m.avatarNone}</b>
+              <span className="me__petcta">{m.avatarChange} →</span>
+            </button>
+          </div>
           <label className="me__fld me__fld--2"><span>{a.name}</span><input name="name" defaultValue={user.name} required maxLength={60} autoComplete="name" /></label>
           <label className="me__fld"><span>{a.country}</span><input name="country" defaultValue={user.country ?? ""} maxLength={60} autoComplete="country-name" /></label>
           <div className="me__fld">
@@ -240,8 +282,10 @@ function Settings({ user }: { user: Me }) {
         </form>
       </Card>
 
+      <Security user={user} />
+
       <Card icon="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" title={m.dangerTitle} text={m.dangerText} tone="danger" wide>
-        <AnimatePresence mode="wait" initial={false}>
+        <AnimatePresence mode="popLayout" initial={false}>
           {!danger ? (
             <motion.div key="a" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
               <button type="button" className="me__btn me__btn--danger-soft" onClick={() => setDanger(true)}>{m.dangerCta}</button>
@@ -263,7 +307,171 @@ function Settings({ user }: { user: Me }) {
   );
 }
 
-function Card({ icon, title, text, children, wide, tone }: { icon: string; title: string; text: string; children: React.ReactNode; wide?: boolean; tone?: "danger" }) {
+/* ---------- Verificación en 2 pasos (huella) ---------- */
+function Security({ user }: { user: Me }) {
+  const { t, lang } = useLang();
+  const m = t.account.me;
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ ok?: boolean; text: string } | null>(null);
+  const [removing, setRemoving] = useState<string | null>(null);
+  const [rState, rAction, rPending] = useActionState<SettingsState, FormData>(passkeyRemove, {});
+  const on = user.passkeys.length > 0;
+  const fmt = (d: string) => new Date(d).toLocaleDateString(lang === "es" ? "es-PE" : "en-US", { day: "numeric", month: "short", year: "numeric" });
+
+  useEffect(() => {
+    if (rState.ok) setRemoving(null);
+  }, [rState.at, rState.ok]);
+
+  const add = async () => {
+    setMsg(null);
+    if (!browserSupportsWebAuthn()) return setMsg({ text: m.secUnsupported });
+    setBusy(true);
+    try {
+      const optionsJSON = await passkeyAddOptions();
+      if (!optionsJSON) throw new Error("x");
+      const res = await startRegistration({ optionsJSON });
+      const r = await passkeyAddVerify(res);
+      if (!r.ok) throw new Error("x");
+      setMsg({ ok: true, text: m.secDone });
+      router.refresh();
+    } catch (e) {
+      const name = (e as Error)?.name;
+      setMsg({ text: name === "NotAllowedError" || name === "AbortError" ? m.secCancelled : m.secError });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Card icon="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" title={m.secTitle} text={m.secText} wide tone={on ? "safe" : undefined}>
+      <div className="me__sec">
+        <span className={`me__state ${on ? "is-on" : ""}`}>{on ? m.secOn : m.secOff}</span>
+        {user.passkeys.length > 0 && (
+          <ul className="me__keys">
+            {user.passkeys.map((p) => (
+              <li key={p.id} className="me__key">
+                <span className="me__keyicon"><Fingerprint /></span>
+                <span className="me__keymain">
+                  <b>{p.device}</b>
+                  <small>{m.secAdded} {fmt(p.createdAt)}{p.lastUsed ? ` · ${m.secUsed} ${fmt(p.lastUsed)}` : ""}</small>
+                </span>
+                {removing === p.id ? null : (
+                  <button type="button" className="me__keyrm" onClick={() => setRemoving(p.id)}>{m.secRemove}</button>
+                )}
+                <AnimatePresence>
+                  {removing === p.id && (
+                    <motion.form action={rAction} className="me__keyform" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }}>
+                      <input type="hidden" name="ui" value={lang} />
+                      <input type="hidden" name="id" value={p.id} />
+                      <label className="me__fld"><span>{m.secRemoveConfirm}</span><input name="password" type="password" required autoComplete="current-password" autoFocus /></label>
+                      <div className="me__dbtns">
+                        <button type="button" className="me__btn me__btn--soft" onClick={() => setRemoving(null)}>{m.cancel}</button>
+                        <button className="me__btn me__btn--danger" disabled={rPending}>{rPending ? "…" : m.secRemove}</button>
+                      </div>
+                      {rState.error && <p className="me__err">{rState.error}</p>}
+                    </motion.form>
+                  )}
+                </AnimatePresence>
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className="me__secfoot">
+          <button type="button" className={`me__btn ${on ? "me__btn--soft" : ""}`} onClick={add} disabled={busy}>
+            <Fingerprint /> {busy ? "…" : on ? m.secAddMore : m.secAdd}
+          </button>
+          <AnimatePresence>
+            {msg && (
+              <motion.p className={msg.ok ? "me__ok" : "me__err me__err--inline"} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }}>
+                {msg.ok && <Ico d="m5 12 5 5 9-10" />} {msg.text}
+              </motion.p>
+            )}
+          </AnimatePresence>
+        </div>
+        {on && <p className="me__hint">{m.secLost}</p>}
+      </div>
+    </Card>
+  );
+}
+
+export const Fingerprint = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" />
+    <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
+    <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />
+    <path d="M2 12a10 10 0 0 1 18-6" />
+    <path d="M2 16h.01" />
+    <path d="M21.8 16c.2-2 .131-5.354 0-6" />
+    <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" />
+    <path d="M8.65 22c.21-.66.45-1.32.57-2" />
+    <path d="M9 6.8a6 6 0 0 1 9 5.2v2" />
+  </svg>
+);
+
+/* ---------- Elegir animalito ---------- */
+function AvatarPicker({ open, current, onClose }: { open: boolean; current?: string; onClose: () => void }) {
+  const { t, lang } = useLang();
+  const m = t.account.me;
+  const router = useRouter();
+  const [sel, setSel] = useState(current);
+  const [pending, start] = useTransition();
+  useEffect(() => setSel(current), [current, open]);
+  useEffect(() => {
+    if (!open) return;
+    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [open, onClose]);
+  const pick = (key: string) => {
+    setSel(key);
+    start(async () => {
+      await setAvatar(key);
+      router.refresh();
+      setTimeout(onClose, 350);
+    });
+  };
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div className="pet" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} data-lenis-prevent>
+          <motion.div
+            className="pet__box"
+            role="dialog"
+            aria-modal="true"
+            aria-label={m.avatarTitle}
+            onClick={(e) => e.stopPropagation()}
+            initial={{ y: 40, scale: 0.96, opacity: 0 }}
+            animate={{ y: 0, scale: 1, opacity: 1 }}
+            exit={{ y: 30, scale: 0.97, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 340, damping: 30 }}
+          >
+            <div className="pet__head">
+              <div>
+                <h3>{m.avatarTitle}</h3>
+                <p>{m.avatarText}</p>
+              </div>
+              <button type="button" className="pet__x" onClick={onClose} aria-label={m.close}><Ico d="M18 6 6 18M6 6l12 12" /></button>
+            </div>
+            <ul className="pet__grid">
+              {AVATARS.map((p, i) => (
+                <motion.li key={p.key} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.03 * i, duration: 0.35, ease }}>
+                  <button type="button" className={`pet__opt ${sel === p.key ? "is-on" : ""}`} onClick={() => pick(p.key)} disabled={pending} aria-pressed={sel === p.key}>
+                    <span className="pet__face" style={{ background: p.bg }}>{p.emoji}</span>
+                    <span className="pet__name">{lang === "es" ? p.es : p.en}</span>
+                    {sel === p.key && <span className="pet__check"><Ico d="m5 12 5 5 9-10" /></span>}
+                  </button>
+                </motion.li>
+              ))}
+            </ul>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+function Card({ icon, title, text, children, wide, tone }: { icon: string; title: string; text: string; children: React.ReactNode; wide?: boolean; tone?: "danger" | "safe" }) {
   return (
     <Reveal className={`me__set ${wide ? "me__set--wide" : ""} ${tone ? `me__set--${tone}` : ""}`}>
       <div className="me__sethead">

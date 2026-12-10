@@ -57,3 +57,34 @@ export async function currentUser(): Promise<Omit<Account, "pass"> | null> {
   const { pass, ...pub } = acc;
   return pub;
 }
+
+/* ---------- Cookies firmadas de corta vida (huella) ---------- */
+const mac = (purpose: string, v: string) => createHmac("sha256", secret()).update(purpose + ":" + v).digest("base64url");
+
+/** Guarda un valor firmado por unos minutos (reto de la huella o «falta el segundo paso»). */
+export async function setShort(name: string, value: string, minutes = 5) {
+  const exp = Date.now() + minutes * 60_000;
+  const body = Buffer.from(JSON.stringify({ v: value, exp })).toString("base64url");
+  (await cookies()).set(name, `${body}.${mac(name, body)}`, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: minutes * 60,
+  });
+}
+export async function readShort(name: string): Promise<string | null> {
+  const raw = (await cookies()).get(name)?.value;
+  if (!raw) return null;
+  const [body, sig] = raw.split(".");
+  if (!body || !sig || !same(sig, mac(name, body))) return null;
+  try {
+    const { v, exp } = JSON.parse(Buffer.from(body, "base64url").toString());
+    return Number(exp) > Date.now() ? String(v) : null;
+  } catch {
+    return null;
+  }
+}
+export async function clearShort(name: string) {
+  (await cookies()).delete(name);
+}

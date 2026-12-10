@@ -7,7 +7,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const me = await currentUser().catch(() => null);
   return (
     <>
-      <Nav user={me ? { name: me.name } : null} />
+      <Nav user={me ? { name: me.name, avatar: me.avatar } : null} />
       <Cursor />
       {children}
       <Footer />

@@ -28,7 +28,11 @@ export type Account = {
   saved: string[]; // «eventos:slug», «noticias:slug»
   createdAt: string;
   lastLogin?: string;
+  avatar?: string; // clave de un animalito (src/lib/avatars.ts)
+  passkeys?: Passkey[]; // huella / Face ID / llave de seguridad: segundo paso al ingresar
 };
+
+export type Passkey = { id: string; publicKey: string; counter: number; transports?: string[]; device: string; createdAt: string; lastUsed?: string };
 
 type DB = Record<ResourceKey, Item[]> & { cuentas: Account[] };
 

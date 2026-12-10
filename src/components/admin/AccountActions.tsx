@@ -2,12 +2,12 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Ban, RotateCcw, Trash2 } from "lucide-react";
-import { deleteAccount, setAccountStatus } from "@/app/devpucallpa/actions";
+import { Ban, Fingerprint, RotateCcw, Trash2 } from "lucide-react";
+import { clearAccountPasskeys, deleteAccount, setAccountStatus } from "@/app/devpucallpa/actions";
 import Modal from "./Modal";
 
-export default function AccountActions({ id, name, status }: { id: string; name: string; status: "activa" | "bloqueada" }) {
-  const [ask, setAsk] = useState<null | "block" | "delete">(null);
+export default function AccountActions({ id, name, status, keys = 0 }: { id: string; name: string; status: "activa" | "bloqueada"; keys?: number }) {
+  const [ask, setAsk] = useState<null | "block" | "delete" | "keys">(null);
   const [pending, start] = useTransition();
   const router = useRouter();
   const run = (fn: () => Promise<void>) => start(async () => { await fn(); setAsk(null); router.refresh(); });
@@ -18,6 +18,9 @@ export default function AccountActions({ id, name, status }: { id: string; name:
       ) : (
         <button className="vbtn vbtn--primary vbtn--sm" onClick={() => run(() => setAccountStatus(id, "activa"))}><RotateCcw /> Reactivar</button>
       )}
+      {keys > 0 && (
+        <button className="vbtn vbtn--icon" aria-label="Quitar huella" title="Quitar verificación con huella" onClick={() => setAsk("keys")}><Fingerprint /></button>
+      )}
       <button className="vbtn vbtn--icon vbtn--danger" aria-label="Eliminar" title="Eliminar" onClick={() => setAsk("delete")}><Trash2 /></button>
 
       <Modal open={ask === "block"} onClose={() => setAsk(null)} size="sm" icon={Ban} eyebrow="Suspender cuenta" title={`¿Suspender a ${name}?`}>
@@ -26,6 +29,15 @@ export default function AccountActions({ id, name, status }: { id: string; name:
           <div className="vconfirm__bar">
             <button type="button" className="vbtn vbtn--glass" onClick={() => setAsk(null)}>Cancelar</button>
             <button type="button" className="vbtn vbtn--primary" disabled={pending} onClick={() => run(() => setAccountStatus(id, "bloqueada"))}>{pending ? <span className="vspin" /> : <Ban />} Suspender</button>
+          </div>
+        </div>
+      </Modal>
+      <Modal open={ask === "keys"} onClose={() => setAsk(null)} size="sm" icon={Fingerprint} eyebrow="Verificación en 2 pasos" title={`¿Quitar la huella de ${name}?`}>
+        <div className="vconfirm">
+          <p>Úsalo solo si perdió su celular y confirmaste que es la persona (por ejemplo, escribiéndole a su correo). Podrá entrar solo con su contraseña y volver a activar la huella desde Ajustes.</p>
+          <div className="vconfirm__bar">
+            <button type="button" className="vbtn vbtn--glass" onClick={() => setAsk(null)}>Cancelar</button>
+            <button type="button" className="vbtn vbtn--primary" disabled={pending} onClick={() => run(() => clearAccountPasskeys(id))}>{pending ? <span className="vspin" /> : <Fingerprint />} Quitar huella ({keys})</button>
           </div>
         </div>
       </Modal>

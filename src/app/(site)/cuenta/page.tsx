@@ -24,5 +24,5 @@ export default async function CuentaPage({ searchParams }: { searchParams: Promi
     )
   ).filter((x): x is { kind: "eventos" | "noticias"; item: Item } => Boolean(x));
 
-  return <main className="acc-page"><AccountHome user={{ name: me.name, email: me.email, createdAt: me.createdAt, kind: me.kind, country: me.country, lang: me.lang }} saved={saved} /></main>;
+  return <main className="acc-page"><AccountHome user={{ name: me.name, email: me.email, createdAt: me.createdAt, kind: me.kind, country: me.country, lang: me.lang, avatar: me.avatar, passkeys: (me.passkeys ?? []).map(({ id, device, createdAt, lastUsed }) => ({ id, device, createdAt, lastUsed })) }} saved={saved} /></main>;
 }

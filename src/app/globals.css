@@ -1757,3 +1757,69 @@ button, a, summary, [role="button"] { -webkit-touch-callout: none; }
   .me__foot { justify-content: stretch; }
   .me__foot .me__btn { width: 100%; }
 }
+
+/* ---------- Animalitos ---------- */
+.me__avatar { position: relative; cursor: pointer; border: 0; }
+.me__avatar--pet { box-shadow: 0 0 0 6px rgba(242, 235, 221, 0.18), 0 20px 40px -16px rgba(0, 0, 0, 0.6); }
+.me__emoji { font-size: clamp(44px, 5.4vw, 60px); line-height: 1; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.18)); }
+.me__avatarcam { position: absolute; right: -6px; bottom: -6px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #1b2622; background: #fbf8f1; box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.5); }
+.me__avatarcam svg { width: 14px; height: 14px; }
+.me__petname { font-size: 13px; font-weight: 700; color: rgba(242, 235, 221, 0.75); }
+.me__chip--safe { gap: 6px; background: rgba(118, 168, 138, 0.35); }
+.me__chip--safe svg { width: 14px; height: 14px; }
+.me__petrow { display: flex; align-items: center; gap: 14px; width: 100%; padding: 8px 16px 8px 8px; border-radius: 18px; text-align: left; background: rgba(23, 76, 60, 0.07); transition: background 0.3s; }
+.me__petrow:hover { background: rgba(23, 76, 60, 0.12); }
+.me__petrow b { flex: 1; font-family: var(--f-display); font-size: 16px; }
+.me__petmini { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; font-size: 28px; font-weight: 800; color: #1b2622; background: linear-gradient(140deg, #f3d98e, var(--achiote)); }
+.me__petcta { font-weight: 700; font-size: 13.5px; color: var(--bosque); }
+.nav__avatar--pet { font-size: 17px; }
+
+.pet { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 16px; background: rgba(14, 26, 22, 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.pet__box { width: min(640px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; scrollbar-width: none; padding: clamp(20px, 3vw, 30px); border-radius: 32px; background: #fbf8f1; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.6); }
+.pet__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.pet__head h3 { font-family: var(--f-display); font-size: clamp(22px, 3vw, 28px); font-weight: 800; letter-spacing: -0.03em; }
+.pet__head p { color: var(--muted); font-size: 14.5px; margin-top: 4px; }
+.pet__x { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--carbon); background: rgba(23, 76, 60, 0.08); }
+.pet__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.pet__opt { position: relative; display: grid; justify-items: center; gap: 8px; width: 100%; padding: 12px 6px 12px; border-radius: 22px; background: rgba(23, 76, 60, 0.05); transition: background 0.3s, transform 0.3s var(--ease), box-shadow 0.3s; }
+.pet__opt:hover { background: #fff; transform: translateY(-3px); box-shadow: 0 14px 28px -18px rgba(23, 40, 34, 0.5); }
+.pet__opt.is-on { background: #fff; box-shadow: 0 0 0 2.5px var(--bosque), 0 14px 28px -18px rgba(23, 40, 34, 0.5); }
+.pet__face { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 22px; font-size: 36px; line-height: 1; transition: transform 0.4s var(--ease); }
+.pet__opt:hover .pet__face { transform: rotate(-6deg) scale(1.06); }
+.pet__name { font-size: 13px; font-weight: 700; text-align: center; line-height: 1.2; color: var(--carbon); }
+.pet__check { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: var(--arena); background: var(--bosque); }
+.pet__check svg { width: 13px; height: 13px; }
+@media (max-width: 520px) {
+  .pet { align-items: end; padding: 0; }
+  .pet__box { border-radius: 28px 28px 0 0; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+  .pet__grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pet__face { width: 56px; height: 56px; font-size: 32px; border-radius: 18px; }
+}
+
+/* ---------- Huella ---------- */
+.me__set--safe { background: linear-gradient(160deg, #f1f6ee, #fbf8f1 60%); }
+.me__set--safe .me__seticon { color: #fff; background: var(--bosque); }
+.me__sec { display: grid; gap: 14px; }
+.me__state { justify-self: start; display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #8a5a1c; background: rgba(232, 197, 109, 0.3); }
+.me__state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.me__state.is-on { color: var(--bosque); background: rgba(118, 168, 138, 0.25); }
+.me__keys { display: grid; gap: 8px; }
+.me__key { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 12px 10px 10px; border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgba(23, 40, 34, 0.05); }
+.me__keyicon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; color: var(--bosque); background: rgba(118, 168, 138, 0.2); }
+.me__keymain { flex: 1; min-width: 0; display: grid; }
+.me__keymain b { font-family: var(--f-display); font-size: 15px; }
+.me__keymain small { font-size: 12.5px; color: var(--muted); }
+.me__keyrm { height: 34px; padding: 0 14px; border-radius: 999px; font-weight: 700; font-size: 13px; color: #9c3d2a; background: rgba(185, 80, 58, 0.08); }
+.me__keyrm:hover { background: rgba(185, 80, 58, 0.16); }
+.me__keyform { flex-basis: 100%; display: grid; gap: 12px; overflow: hidden; padding-top: 4px; }
+.me__secfoot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.me__err--inline { flex-basis: auto; }
+.me__hint { font-size: 13px; color: var(--muted); }
+
+.two { display: grid; justify-items: center; text-align: center; gap: 10px; padding: 30px 18px 18px; }
+.two__icon { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 28px; color: var(--bosque); background: rgba(118, 168, 138, 0.22); margin-bottom: 6px; }
+.two h3 { font-family: var(--f-display); font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.two p { color: var(--muted); max-width: 34ch; }
+.two .acc__submit { margin-top: 8px; }
+.two__back { margin-top: 2px; font-weight: 700; font-size: 14px; color: var(--selva); padding: 8px 12px; border-radius: 999px; }
+.two__back:hover { background: rgba(23, 76, 60, 0.07); }

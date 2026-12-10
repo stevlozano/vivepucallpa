@@ -3,10 +3,15 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createAccount, findAccount, removeAccount, updateAccount } from "@/lib/db";
-import { currentUser, endUserSession, hashPassword, startUserSession, verifyPassword } from "@/lib/users";
+import { clearShort, currentUser, endUserSession, hashPassword, readShort, setShort, startUserSession, verifyPassword } from "@/lib/users";
+import { authenticationOptions, checkAuthentication, checkRegistration, registrationOptions } from "@/lib/passkeys";
+import { AVATARS } from "@/lib/avatars";
+import type { AuthenticationResponseJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
 
-export type AuthState = { error?: string };
+export type AuthState = { error?: string; twoStep?: boolean; at?: number };
 
+const TWO_STEP = "vp_2fa";
+const CHALLENGE = "vp_wa";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const str = (fd: FormData, k: string, max = 120) => String(fd.get(k) ?? "").trim().slice(0, max);
 const back = (fd: FormData) => {
@@ -36,6 +41,11 @@ export async function login(_: AuthState, fd: FormData): Promise<AuthState> {
   const ok = acc ? await verifyPassword(String(fd.get("password") ?? ""), acc.pass) : await verifyPassword("x", "00:00");
   if (!acc || !ok) return { error: en ? "Wrong email or password." : "Correo o contraseña incorrectos." };
   if (acc.status !== "activa") return { error: en ? "This account has been suspended. Write to us if you think it's a mistake." : "Esta cuenta fue suspendida. Escríbenos si crees que es un error." };
+  // Con huella activada, la contraseña sola no basta: falta el segundo paso.
+  if (acc.passkeys?.length) {
+    await setShort(TWO_STEP, acc.id, 5);
+    return { twoStep: true, at: Date.now() };
+  }
   await updateAccount(acc.id, { lastLogin: new Date().toISOString() });
   await startUserSession(acc.id);
   redirect(back(fd));
@@ -120,4 +130,75 @@ export async function deleteMyAccount(_: SettingsState, fd: FormData): Promise<S
   await removeAccount(me.id);
   await endUserSession();
   redirect("/");
+}
+
+/* ---------- Verificación en 2 pasos con huella ---------- */
+const safeNext = (n: string) => (n.startsWith("/") && !n.startsWith("//") ? n : "/cuenta");
+
+/** Paso 2 del ingreso: el reto que el celular debe firmar con la huella. */
+export async function passkeyLoginOptions() {
+  const id = await readShort(TWO_STEP);
+  const acc = id ? await findAccount({ id }) : null;
+  if (!acc?.passkeys?.length) return null;
+  const opts = await authenticationOptions(acc);
+  await setShort(CHALLENGE, opts.challenge, 5);
+  return opts;
+}
+
+export async function passkeyLoginVerify(response: AuthenticationResponseJSON, next: string): Promise<{ ok?: boolean; next?: string; error?: string }> {
+  const [id, challenge] = [await readShort(TWO_STEP), await readShort(CHALLENGE)];
+  const acc = id ? await findAccount({ id }) : null;
+  if (!acc || !challenge) return { error: "expired" };
+  if (acc.status !== "activa") return { error: "blocked" };
+  const passkeys = await checkAuthentication(acc, response, challenge);
+  if (!passkeys) return { error: "invalid" };
+  await updateAccount(acc.id, { passkeys, lastLogin: new Date().toISOString() });
+  await clearShort(TWO_STEP);
+  await clearShort(CHALLENGE);
+  await startUserSession(acc.id);
+  return { ok: true, next: safeNext(next) };
+}
+
+/** Ajustes: registrar la huella de este dispositivo. */
+export async function passkeyAddOptions() {
+  const me = await currentUser();
+  const acc = me ? await findAccount({ id: me.id }) : null;
+  if (!acc) return null;
+  const opts = await registrationOptions(acc);
+  await setShort(CHALLENGE, opts.challenge, 5);
+  return opts;
+}
+
+export async function passkeyAddVerify(response: RegistrationResponseJSON): Promise<{ ok?: boolean; error?: string }> {
+  const me = await currentUser();
+  const challenge = await readShort(CHALLENGE);
+  const acc = me ? await findAccount({ id: me.id }) : null;
+  if (!acc || !challenge) return { error: "expired" };
+  const pk = await checkRegistration(response, challenge).catch(() => null);
+  if (!pk) return { error: "invalid" };
+  await updateAccount(acc.id, { passkeys: [...(acc.passkeys ?? []).filter((p) => p.id !== pk.id), pk] });
+  await clearShort(CHALLENGE);
+  revalidatePath("/cuenta");
+  return { ok: true };
+}
+
+/** Quitar un dispositivo: pide la contraseña para que nadie con la sesión abierta la desactive. */
+export async function passkeyRemove(_: SettingsState, fd: FormData): Promise<SettingsState> {
+  const en = fd.get("ui") === "en";
+  const me = await currentUser();
+  if (!me) return { error: en ? "Your session ended. Sign in again." : "Tu sesión terminó. Vuelve a ingresar." };
+  if (!(await checkPass(me.id, fd))) return { error: en ? "Your password is not correct." : "Tu contraseña no es correcta.", at: Date.now() };
+  const pid = String(fd.get("id") ?? "");
+  await updateAccount(me.id, { passkeys: (me.passkeys ?? []).filter((p) => p.id !== pid) });
+  revalidatePath("/cuenta");
+  return done();
+}
+
+/** Elegir el animalito del perfil. */
+export async function setAvatar(key: string) {
+  const me = await currentUser();
+  if (!me || !AVATARS.some((a) => a.key === key)) return { ok: false };
+  await updateAccount(me.id, { avatar: key });
+  revalidatePath("/", "layout");
+  return { ok: true };
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { avatarOf } from "@/lib/avatars";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -12,7 +13,8 @@ import { ease } from "./Reveal";
 // Páginas sin foto de portada: ahí la barra empieza en su versión clara (texto oscuro).
 const noPhotoHero = ["/creditos"];
 
-export default function Nav({ user = null }: { user?: { name: string } | null }) {
+export default function Nav({ user = null }: { user?: { name: string; avatar?: string } | null }) {
+  const pet = avatarOf(user?.avatar);
   const { t, lang, setLang } = useLang();
   const path = usePathname();
   const { scrollY, scrollYProgress } = useScroll();
@@ -88,7 +90,7 @@ export default function Nav({ user = null }: { user?: { name: string } | null })
         <div className="nav__right">
           <span className="nav__lang"><LangToggle id="bar" /></span>
           <Link href="/cuenta" className={`nav__acct ${user ? "is-in" : ""}`} aria-label={user ? t.account.nav : t.account.join}>
-              <span className="nav__avatar" aria-hidden>{user ? user.name.trim()[0]?.toUpperCase() : (
+              <span className={`nav__avatar ${pet ? "nav__avatar--pet" : ""}`} style={pet ? { background: pet.bg } : undefined} aria-hidden>{pet ? pet.emoji : user ? user.name.trim()[0]?.toUpperCase() : (
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
               )}</span>
               <span className="nav__accttxt">{user ? t.account.nav : t.account.join}</span>
