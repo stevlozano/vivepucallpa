@@ -31,9 +31,10 @@ export async function verifyPassword(pw: string, stored: string) {
   return same((await scrypt(pw, salt, 64)).toString("hex"), hash);
 }
 
-export async function startUserSession(id: string) {
+export async function startUserSession(id: string, sv = 0) {
   const exp = Date.now() + DAYS * 864e5;
-  (await cookies()).set(COOKIE, `${id}.${exp}.${sign(`${id}.${exp}`)}`, {
+  const body = `${id}.${sv}.${exp}`;
+  (await cookies()).set(COOKIE, `${body}.${sign(body)}`, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
@@ -45,14 +46,20 @@ export async function endUserSession() {
   (await cookies()).delete(COOKIE);
 }
 
-/** La cuenta con sesión abierta, o null. Una cuenta bloqueada desde el panel pierde el acceso al instante. */
+/**
+ * La cuenta con sesión abierta, o null.
+ * Una cuenta suspendida, o a la que el equipo le cerró las sesiones (sv distinto), pierde el acceso al instante.
+ */
 export async function currentUser(): Promise<Omit<Account, "pass"> | null> {
   const v = (await cookies()).get(COOKIE)?.value;
   if (!v) return null;
-  const [id, exp, mac] = v.split(".");
-  if (!id || !exp || !mac || Number(exp) < Date.now() || !same(mac, sign(`${id}.${exp}`))) return null;
+  const parts = v.split(".");
+  // Formato anterior (id.exp.firma) = versión 0, para no sacar a nadie al actualizar.
+  const [id, sv, exp, mac] = parts.length === 3 ? [parts[0], "0", parts[1], parts[2]] : parts;
+  const body = parts.length === 3 ? `${id}.${exp}` : `${id}.${sv}.${exp}`;
+  if (!id || !exp || !mac || Number(exp) < Date.now() || !same(mac, sign(body))) return null;
   const acc = await findAccount({ id });
-  if (!acc || acc.status !== "activa") return null;
+  if (!acc || acc.status !== "activa" || String(acc.sv ?? 0) !== sv) return null;
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { pass, ...pub } = acc;
   return pub;

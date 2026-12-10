@@ -3,7 +3,9 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { checkPassword, endSession, requireAdmin, startSession } from "@/lib/auth";
-import { remove, removeAccount, save, updateAccount } from "@/lib/db";
+import { randomInt } from "node:crypto";
+import { findAccount, remove, removeAccount, save, updateAccount } from "@/lib/db";
+import { hashPassword } from "@/lib/users";
 import { resources, type ResourceKey } from "@/lib/schema";
 
 export type FormState = { error?: string; ok?: boolean; at?: number };
@@ -76,6 +78,42 @@ export async function deleteItem(resource: string, id: string) {
 export async function setAccountStatus(id: string, status: "activa" | "bloqueada") {
   await requireAdmin();
   await updateAccount(id, { status });
+  refresh();
+}
+
+/* ---------- Cuentas: herramientas del equipo ---------- */
+// Las contraseñas se guardan cifradas sin vuelta atrás (scrypt): nadie, ni el equipo, puede leerlas.
+// Si alguien la olvidó, se le da una temporal que se muestra una sola vez.
+export async function resetAccountPassword(id: string) {
+  await requireAdmin();
+  const acc = await findAccount({ id });
+  if (!acc) return { error: "No existe" };
+  const abc = "abcdefghjkmnpqrstuvwxyz23456789";
+  const temp = Array.from({ length: 10 }, (_, i) => (i === 5 ? "-" : abc[randomInt(abc.length)])).join("");
+  await updateAccount(id, { pass: await hashPassword(temp), sv: (acc.sv ?? 0) + 1, passwordResetAt: new Date().toISOString() });
+  refresh();
+  return { temp };
+}
+
+/** Cierra todas sus sesiones abiertas (celular, computadora…). */
+export async function revokeAccountSessions(id: string) {
+  await requireAdmin();
+  const acc = await findAccount({ id });
+  if (!acc) return;
+  await updateAccount(id, { sv: (acc.sv ?? 0) + 1 });
+  refresh();
+}
+
+/** Restringe (o devuelve) el acceso a las noticias para miembros. */
+export async function setMembersAccess(id: string, allowed: boolean) {
+  await requireAdmin();
+  await updateAccount(id, { noMembers: !allowed });
+  refresh();
+}
+
+export async function setAccountNote(id: string, note: string) {
+  await requireAdmin();
+  await updateAccount(id, { note: note.trim().slice(0, 1000) });
   refresh();
 }
 

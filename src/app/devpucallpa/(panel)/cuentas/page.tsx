@@ -1,6 +1,7 @@
 import { Ban, Users, UserCheck } from "lucide-react";
 import { listAccounts } from "@/lib/db";
 import { Card, CardHead, PageHeader, StatGrid, ago } from "@/components/admin/ui";
+import Link from "next/link";
 import AccountActions from "@/components/admin/AccountActions";
 import { avatarOf } from "@/lib/avatars";
 
@@ -13,7 +14,7 @@ export default async function Cuentas({ searchParams }: { searchParams: Promise<
   const week = Date.now() - 7 * 864e5;
   return (
     <>
-      <PageHeader title="Cuentas" description="Turistas y residentes que crearon su cuenta en el sitio. Puedes suspender una cuenta (pierde el acceso al instante) o eliminarla." />
+      <PageHeader title="Cuentas" description="Turistas y residentes que crearon su cuenta en el sitio. Toca una cuenta para ver todo su detalle: datos, agenda, dispositivos, notas y herramientas de control." />
       <StatGrid
         items={[
           { label: "Cuentas", value: all.length, icon: Users, hint: `${all.filter((a) => a.kind === "turista").length} turistas · ${all.filter((a) => a.kind === "residente").length} residentes` },
@@ -33,15 +34,17 @@ export default async function Cuentas({ searchParams }: { searchParams: Promise<
             {items.map((a) => (
               <li key={a.id} className="vpa-row">
                 <span className="vpa-avatar" style={avatarOf(a.avatar) ? { background: avatarOf(a.avatar)!.bg, fontSize: 20 } : undefined}>{avatarOf(a.avatar)?.emoji ?? a.name.trim()[0]?.toUpperCase()}</span>
-                <div className="vpa-row__main">
+                <Link href={`/devpucallpa/cuentas/${a.id}`} className="vpa-row__main vacc__link">
                   <b>{a.name}</b>
                   <span>
                     {a.email} · {a.kind === "residente" ? "residente" : "turista"}
                     {a.country ? ` · ${a.country}` : ""} · {a.saved.length} guardados · se unió {ago(a.createdAt)}
                     {a.lastLogin ? ` · último ingreso ${ago(a.lastLogin)}` : ""}
-                    {a.passkeys?.length ? ` · 🔒 huella activada` : ""}
+                    {a.passkeys?.length ? ` · huella activada` : ""}
+                    {a.noMembers ? ` · sin noticias para miembros` : ""}
+                    {a.note ? ` · tiene nota` : ""}
                   </span>
-                </div>
+                </Link>
                 <span className={`vchip-st ${a.status === "activa" ? "is-publicado" : "is-oculto"}`}>{a.status === "activa" ? "Activa" : "Suspendida"}</span>
                 <AccountActions id={a.id} name={a.name} status={a.status} keys={a.passkeys?.length ?? 0} />
               </li>

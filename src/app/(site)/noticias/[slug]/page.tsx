@@ -17,7 +17,7 @@ export default async function NoticiaPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const [e, me] = await Promise.all([get("noticias", slug), currentUser()]);
   if (!e) notFound();
-  const locked = e.access === "miembros" && !me;
+  const locked = e.access === "miembros" && (!me || Boolean(me.noMembers));
   // Restringida y sin sesión: el texto completo no sale del servidor.
   const item = locked ? { ...e, body_es: undefined, body_en: undefined } : e;
   return (

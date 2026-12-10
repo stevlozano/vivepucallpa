@@ -6,7 +6,7 @@ import { Ban, Fingerprint, RotateCcw, Trash2 } from "lucide-react";
 import { clearAccountPasskeys, deleteAccount, setAccountStatus } from "@/app/devpucallpa/actions";
 import Modal from "./Modal";
 
-export default function AccountActions({ id, name, status, keys = 0 }: { id: string; name: string; status: "activa" | "bloqueada"; keys?: number }) {
+export default function AccountActions({ id, name, status, keys = 0, afterDelete }: { id: string; name: string; status: "activa" | "bloqueada"; keys?: number; afterDelete?: string }) {
   const [ask, setAsk] = useState<null | "block" | "delete" | "keys">(null);
   const [pending, start] = useTransition();
   const router = useRouter();
@@ -46,7 +46,7 @@ export default function AccountActions({ id, name, status, keys = 0 }: { id: str
           <p>Se borran su correo, su contraseña y su agenda. <b>No se puede deshacer.</b> Si solo quieres quitarle el acceso, usa «Suspender».</p>
           <div className="vconfirm__bar">
             <button type="button" className="vbtn vbtn--glass" onClick={() => setAsk(null)}>Cancelar</button>
-            <button type="button" className="vbtn vbtn--delete" disabled={pending} onClick={() => run(() => deleteAccount(id))}>{pending ? <span className="vspin" /> : <Trash2 />} Eliminar</button>
+            <button type="button" className="vbtn vbtn--delete" disabled={pending} onClick={() => start(async () => { await deleteAccount(id); setAsk(null); if (afterDelete) router.push(afterDelete); else router.refresh(); })}>{pending ? <span className="vspin" /> : <Trash2 />} Eliminar</button>
           </div>
         </div>
       </Modal>

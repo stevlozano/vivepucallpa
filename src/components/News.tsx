@@ -92,11 +92,11 @@ export function NewsDetail({ e, locked, logged, saved }: { e: Item; locked: bool
               <div className="gate">
                 <p className="gate__badge">{n.members}</p>
                 <h3>{n.lockTitle}</h3>
-                <p>{n.lockText}</p>
-                <div className="gate__btns">
+                <p>{logged ? n.lockRestricted : n.lockText}</p>
+                {!logged && <div className="gate__btns">
                   <Btn href={`/cuenta?next=${encodeURIComponent(here)}`} variant="achiote" arrow>{n.lockCta}</Btn>
                   <Link href={`/cuenta?tab=login&next=${encodeURIComponent(here)}`} className="gate__login">{n.lockLogin}</Link>
-                </div>
+                </div>}
               </div>
             ) : (
               paras(tr(e, "body", lang) || tr(e, "summary", lang)).map((p, i) => (

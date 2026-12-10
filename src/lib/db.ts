@@ -29,6 +29,10 @@ export type Account = {
   createdAt: string;
   lastLogin?: string;
   avatar?: string; // clave de un animalito (src/lib/avatars.ts)
+  noMembers?: boolean; // restringida desde el panel: no puede leer las noticias para miembros
+  note?: string; // nota interna del equipo (no la ve la persona)
+  sv?: number; // versión de sesión: subirla cierra todas sus sesiones abiertas
+  passwordResetAt?: string; // última vez que el equipo le dio una contraseña temporal
   passkeys?: Passkey[]; // huella / Face ID / llave de seguridad: segundo paso al ingresar
 };
 

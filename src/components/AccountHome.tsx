@@ -34,6 +34,7 @@ export type Me = {
   country?: string;
   lang?: "es" | "en";
   avatar?: string;
+  noMembers?: boolean;
   passkeys: { id: string; device: string; createdAt: string; lastUsed?: string }[];
 };
 type Saved = { kind: "eventos" | "noticias"; item: Item };
@@ -46,6 +47,26 @@ export function AccountHome({ user, saved }: { user: Me; saved: Saved[] }) {
   const { canInstall, install } = useInstall();
   const [tab, setTab] = useState<"agenda" | "ajustes">("agenda");
   const [picker, setPicker] = useState(false);
+  const [focusName, setFocusName] = useState(0);
+
+  /** «Editar perfil»: abre Ajustes, baja hasta el perfil y deja el cursor en el nombre. */
+  const editProfile = () => {
+    setTab("ajustes");
+    setFocusName(Date.now());
+  };
+  useEffect(() => {
+    if (!focusName) return;
+    const t = setTimeout(() => {
+      const el = document.getElementById("me-profile");
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY - 100;
+      const lenis = (window as Window & { vpScroll?: { scrollTo: (y: number, o?: object) => void } }).vpScroll;
+      if (lenis) lenis.scrollTo(top, { duration: 1 });
+      else window.scrollTo({ top, behavior: "smooth" });
+      setTimeout(() => el.querySelector<HTMLInputElement>("input[name=name]")?.focus({ preventScroll: true }), 900);
+    }, 120);
+    return () => clearTimeout(t);
+  }, [focusName]);
   const pet = avatarOf(user.avatar);
   const since = new Date(user.createdAt).toLocaleDateString(lang === "es" ? "es-PE" : "en-US", { month: "long", year: "numeric" });
   const first = user.name.trim().split(/\s+/)[0] ?? "";
@@ -94,7 +115,7 @@ export function AccountHome({ user, saved }: { user: Me; saved: Saved[] }) {
                 <Ico d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14" /> {a.install}
               </button>
             )}
-            <button type="button" className="me__glass" onClick={() => setTab("ajustes")}>
+            <button type="button" className="me__glass" onClick={editProfile}>
               <Ico d="M12 20h9M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z" /> {m.edit}
             </button>
             <form action={logoutUser}>
@@ -118,7 +139,7 @@ export function AccountHome({ user, saved }: { user: Me; saved: Saved[] }) {
         ))}
         <Reveal delay={0.15} className="me__stat me__stat--key">
           <Ico d="M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z" />
-          <span>{m.memberNote}</span>
+          <span>{user.noMembers ? t.news.lockTitle : m.memberNote}</span>
         </Reveal>
       </div>
 
@@ -233,7 +254,7 @@ function Settings({ user, onPickAvatar }: { user: Me; onPickAvatar: () => void }
 
   return (
     <div className="me__settings">
-      <Card icon="M20 21a8 8 0 0 0-16 0M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" title={m.profile} text={m.profileText} wide>
+      <Card id="me-profile" icon="M20 21a8 8 0 0 0-16 0M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" title={m.profile} text={m.profileText} wide>
         <form action={pAction} className="me__form">
           <input type="hidden" name="ui" value={lang} />
           <input type="hidden" name="kind" value={kind} />
@@ -471,9 +492,9 @@ function AvatarPicker({ open, current, onClose }: { open: boolean; current?: str
   );
 }
 
-function Card({ icon, title, text, children, wide, tone }: { icon: string; title: string; text: string; children: React.ReactNode; wide?: boolean; tone?: "danger" | "safe" }) {
+function Card({ id, icon, title, text, children, wide, tone }: { id?: string; icon: string; title: string; text: string; children: React.ReactNode; wide?: boolean; tone?: "danger" | "safe" }) {
   return (
-    <Reveal className={`me__set ${wide ? "me__set--wide" : ""} ${tone ? `me__set--${tone}` : ""}`}>
+    <Reveal id={id} className={`me__set ${wide ? "me__set--wide" : ""} ${tone ? `me__set--${tone}` : ""}`}>
       <div className="me__sethead">
         <span className="me__seticon"><Ico d={icon} /></span>
         <div>

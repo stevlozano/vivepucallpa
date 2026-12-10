@@ -179,7 +179,6 @@ export function BrandCard({ b, lang, t }: { b: Item; lang: "es" | "en"; t: Dict 
       <Link href={`/marcas/${b.slug}`} className="biz__link">
         <div className="biz__photo">
           <Image src={imageSrc(b.image)} unoptimized={isRemote(b.image)} alt={b.name as string} fill sizes="(max-width: 860px) 100vw, 33vw" style={{ objectFit: "cover" }} />
-          {b.sample && <span className="biz__sample">{t.directory.sample}</span>}
           {b.plan === "premium" && <span className="biz__plan">Premium</span>}
         </div>
         <div className="biz__body">
@@ -212,7 +211,6 @@ export function BrandDetail({ b, related }: { b: Item; related: Item[] }) {
       </PageHero>
       <section className="section container detail">
         <div>
-          {b.sample && <Reveal><p className="note">{t.pages.sampleNote}</p></Reveal>}
           <Reveal><p className="detail__text">{tr(b, "summary", lang)}</p></Reveal>
         </div>
         <aside className="detail__side">

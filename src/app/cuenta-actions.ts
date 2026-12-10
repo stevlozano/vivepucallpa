@@ -31,7 +31,7 @@ export async function register(_: AuthState, fd: FormData): Promise<AuthState> {
   const kind = fd.get("kind") === "residente" ? "residente" : "turista";
   const acc = await createAccount({ name, email, pass: await hashPassword(password), country: str(fd, "country", 60), kind, lang: en ? "en" : "es" });
   if (!acc) return { error: en ? "There is already an account with that email. Sign in instead." : "Ya hay una cuenta con ese correo. Mejor ingresa." };
-  await startUserSession(acc.id);
+  await startUserSession(acc.id, acc.sv ?? 0);
   redirect(back(fd));
 }
 
@@ -47,7 +47,7 @@ export async function login(_: AuthState, fd: FormData): Promise<AuthState> {
     return { twoStep: true, at: Date.now() };
   }
   await updateAccount(acc.id, { lastLogin: new Date().toISOString() });
-  await startUserSession(acc.id);
+  await startUserSession(acc.id, acc.sv ?? 0);
   redirect(back(fd));
 }
 
@@ -155,7 +155,7 @@ export async function passkeyLoginVerify(response: AuthenticationResponseJSON, n
   await updateAccount(acc.id, { passkeys, lastLogin: new Date().toISOString() });
   await clearShort(TWO_STEP);
   await clearShort(CHALLENGE);
-  await startUserSession(acc.id);
+  await startUserSession(acc.id, acc.sv ?? 0);
   return { ok: true, next: safeNext(next) };
 }
 
