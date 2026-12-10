@@ -39,7 +39,7 @@ export async function registrationOptions(acc: Account) {
     userID: new TextEncoder().encode(acc.id),
     attestationType: "none",
     excludeCredentials: (acc.passkeys ?? []).map((p) => ({ id: p.id, transports: tr(p.transports) })),
-    authenticatorSelection: { residentKey: "preferred", userVerification: "required" },
+    authenticatorSelection: { residentKey: "required", requireResidentKey: true, userVerification: "required" },
   });
 }
 
@@ -56,6 +56,12 @@ export async function checkRegistration(response: RegistrationResponseJSON, chal
     device: deviceName(ua),
     createdAt: new Date().toISOString(),
   };
+}
+
+/** Ingreso solo con huella: sin lista de llaves, el celular muestra las cuentas que tiene guardadas. */
+export async function discoverableOptions() {
+  const { rpID } = await relyingParty();
+  return generateAuthenticationOptions({ rpID, userVerification: "required" });
 }
 
 export async function authenticationOptions(acc: Account) {

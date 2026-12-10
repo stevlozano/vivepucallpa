@@ -6,7 +6,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { useLang } from "./Providers";
 import Reveal, { SplitTitle, ease } from "./Reveal";
-import { login, passkeyLoginOptions, passkeyLoginVerify, register, toggleSaved, type AuthState } from "@/app/cuenta-actions";
+import { login, passkeyDirectOptions, passkeyDirectVerify, passkeyLoginOptions, passkeyLoginVerify, register, toggleSaved, type AuthState } from "@/app/cuenta-actions";
 
 
 /* ---------- Ingresar / crear cuenta ---------- */
@@ -67,8 +67,10 @@ export function AuthPanel({ next, initial = "register" }: { next: string; initia
               <motion.form key="l" action={lAction} className="form acc__form" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35, ease }}>
                 <input type="hidden" name="lang" value={lang} />
                 <input type="hidden" name="next" value={next} />
-                <label className="fld fld--full"><span>{a.email}</span><input name="email" type="email" required autoComplete="email" /></label>
-                <label className="fld fld--full"><span>{a.password}</span><input name="password" type="password" required autoComplete="current-password" /></label>
+                <FingerprintLogin next={next} />
+                <p className="fp__or fld--full"><span>{a.fpOr}</span></p>
+                <label className="fld fld--full"><span>{a.email}</span><input name="email" type="email" required autoComplete="email webauthn" /></label>
+                <label className="fld fld--full"><span>{a.password}</span><input name="password" type="password" required autoComplete="current-password webauthn" /></label>
                 {lState.error && <p className="form-err fld--full">{lState.error}</p>}
                 <button className="acc__submit fld--full" disabled={lPending}>{lPending ? "…" : a.submitLogin}</button>
               </motion.form>
@@ -79,6 +81,46 @@ export function AuthPanel({ next, initial = "register" }: { next: string; initia
     </section>
   );
 }
+
+/* ---------- Ingresar solo con la huella ---------- */
+function FingerprintLogin({ next }: { next: string }) {
+  const { t } = useLang();
+  const a = t.account;
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const go = async () => {
+    setErr("");
+    if (!browserSupportsWebAuthn()) return setErr(a.me.secUnsupported);
+    setBusy(true);
+    try {
+      const optionsJSON = await passkeyDirectOptions();
+      const res = await startAuthentication({ optionsJSON });
+      const r = await passkeyDirectVerify(res, next);
+      if (r.ok && r.next) return window.location.assign(r.next);
+      setErr(r.error === "unknown" ? a.fpUnknown : r.error === "blocked" ? a.fpBlocked : r.error === "expired" ? a.me.twoExpired : a.me.secError);
+    } catch (e) {
+      const name = (e as Error)?.name;
+      setErr(name === "NotAllowedError" || name === "AbortError" ? a.me.secCancelled : a.me.secError);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="fp fld--full">
+      <button type="button" className="fp__btn" onClick={go} disabled={busy}>
+        <span className="fp__icon"><FpIcon /></span>
+        <span>{busy ? "…" : a.fpLogin}</span>
+      </button>
+      {err && <p className="form-err">{err}</p>}
+    </div>
+  );
+}
+
+const FpIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" /><path d="M14 13.12c0 2.38 0 6.38-1 8.88" /><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" /><path d="M2 12a10 10 0 0 1 18-6" /><path d="M2 16h.01" /><path d="M21.8 16c.2-2 .131-5.354 0-6" /><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" /><path d="M8.65 22c.21-.66.45-1.32.57-2" /><path d="M9 6.8a6 6 0 0 1 9 5.2v2" />
+  </svg>
+);
 
 /* ---------- Segundo paso: huella ---------- */
 function TwoStep({ next, onBack }: { next: string; onBack: () => void }) {

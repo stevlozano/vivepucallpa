@@ -1863,3 +1863,21 @@ button, a, summary, [role="button"] { -webkit-touch-callout: none; }
   .vacc__dl > div { grid-template-columns: 1fr; gap: 2px; }
   .vacc__tool { flex-wrap: wrap; }
 }
+
+/* ---------- Ingresar con huella ---------- */
+.fp { display: grid; gap: 10px; }
+.fp__btn { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; height: 56px; padding: 0 18px; border-radius: 18px; font-family: var(--f-display); font-weight: 700; font-size: 15.5px; color: var(--bosque); background: linear-gradient(150deg, rgba(118, 168, 138, 0.22), rgba(118, 168, 138, 0.1)); box-shadow: inset 0 0 0 1.5px rgba(23, 76, 60, 0.18); transition: background 0.3s, transform 0.3s var(--ease), box-shadow 0.3s; }
+.fp__btn:hover { transform: translateY(-1px); background: linear-gradient(150deg, rgba(118, 168, 138, 0.32), rgba(118, 168, 138, 0.16)); box-shadow: inset 0 0 0 1.5px rgba(23, 76, 60, 0.32); }
+.fp__btn:disabled { opacity: 0.7; }
+.fp__icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; color: var(--arena); background: var(--bosque); }
+.fp__or { text-align: center; margin: 2px 0; font-size: 13px; font-weight: 700; color: var(--muted); }
+.me__promo { display: flex; align-items: center; gap: 16px; padding: 16px 16px 16px 18px; border-radius: 26px; background: linear-gradient(120deg, #eaf2e6, #fbf8f1 70%); box-shadow: 0 1px 2px rgba(23, 40, 34, 0.04), 0 18px 40px -30px rgba(23, 40, 34, 0.35); }
+.me__promo > div { flex: 1; min-width: 0; }
+.me__promo b { font-family: var(--f-display); font-size: 17px; font-weight: 800; }
+.me__promo p { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.me__promoicon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 16px; color: var(--arena); background: var(--bosque); }
+.me__promoicon svg { width: 22px; height: 22px; }
+@media (max-width: 640px) {
+  .me__promo { flex-wrap: wrap; }
+  .me__promo .me__btn { width: 100%; }
+}

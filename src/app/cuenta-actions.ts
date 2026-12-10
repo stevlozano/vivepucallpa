@@ -2,9 +2,9 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { createAccount, findAccount, removeAccount, updateAccount } from "@/lib/db";
+import { createAccount, findAccount, findAccountByPasskey, removeAccount, updateAccount } from "@/lib/db";
 import { clearShort, currentUser, endUserSession, hashPassword, readShort, setShort, startUserSession, verifyPassword } from "@/lib/users";
-import { authenticationOptions, checkAuthentication, checkRegistration, registrationOptions } from "@/lib/passkeys";
+import { authenticationOptions, checkAuthentication, checkRegistration, discoverableOptions, registrationOptions } from "@/lib/passkeys";
 import { AVATARS } from "@/lib/avatars";
 import type { AuthenticationResponseJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
 
@@ -155,6 +155,28 @@ export async function passkeyLoginVerify(response: AuthenticationResponseJSON, n
   await updateAccount(acc.id, { passkeys, lastLogin: new Date().toISOString() });
   await clearShort(TWO_STEP);
   await clearShort(CHALLENGE);
+  await startUserSession(acc.id, acc.sv ?? 0);
+  return { ok: true, next: safeNext(next) };
+}
+
+/** «Ingresar con mi huella»: sin correo ni contraseña. La huella ya cuenta como dos pasos (el celular + tu dedo o cara). */
+export async function passkeyDirectOptions() {
+  const opts = await discoverableOptions();
+  await setShort(CHALLENGE, opts.challenge, 5);
+  return opts;
+}
+
+export async function passkeyDirectVerify(response: AuthenticationResponseJSON, next: string): Promise<{ ok?: boolean; next?: string; error?: string }> {
+  const challenge = await readShort(CHALLENGE);
+  if (!challenge) return { error: "expired" };
+  const acc = await findAccountByPasskey(response.id);
+  if (!acc) return { error: "unknown" };
+  if (acc.status !== "activa") return { error: "blocked" };
+  const passkeys = await checkAuthentication(acc, response, challenge);
+  if (!passkeys) return { error: "invalid" };
+  await updateAccount(acc.id, { passkeys, lastLogin: new Date().toISOString() });
+  await clearShort(CHALLENGE);
+  await clearShort(TWO_STEP);
   await startUserSession(acc.id, acc.sv ?? 0);
   return { ok: true, next: safeNext(next) };
 }

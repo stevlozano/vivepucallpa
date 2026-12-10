@@ -231,6 +231,13 @@ export async function findAccount(by: { id?: string; email?: string }) {
   const db = await load();
   return db.cuentas.find((a) => (by.id ? a.id === by.id : a.email === clean(by.email ?? ""))) ?? null;
 }
+/** La cuenta dueña de una huella (para «Ingresar con mi huella», sin escribir correo). */
+export async function findAccountByPasskey(credId: string) {
+  if (pg) return pg.findAccountByPasskey(credId);
+  const db = await load();
+  return db.cuentas.find((a) => a.passkeys?.some((p) => p.id === credId)) ?? null;
+}
+
 export async function createAccount(data: Omit<Account, "id" | "createdAt" | "status" | "saved" | "email"> & { email: string }) {
   if (pg) return pg.createAccount(data);
   const db = await load();

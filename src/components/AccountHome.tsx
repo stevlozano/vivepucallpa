@@ -47,26 +47,30 @@ export function AccountHome({ user, saved }: { user: Me; saved: Saved[] }) {
   const { canInstall, install } = useInstall();
   const [tab, setTab] = useState<"agenda" | "ajustes">("agenda");
   const [picker, setPicker] = useState(false);
-  const [focusName, setFocusName] = useState(0);
+  const [jump, setJump] = useState<{ id: string; at: number } | null>(null);
 
   /** «Editar perfil»: abre Ajustes, baja hasta el perfil y deja el cursor en el nombre. */
   const editProfile = () => {
     setTab("ajustes");
-    setFocusName(Date.now());
+    setJump({ id: "me-profile", at: Date.now() });
+  };
+  const goSecurity = () => {
+    setTab("ajustes");
+    setJump({ id: "me-security", at: Date.now() });
   };
   useEffect(() => {
-    if (!focusName) return;
+    if (!jump) return;
     const t = setTimeout(() => {
-      const el = document.getElementById("me-profile");
+      const el = document.getElementById(jump.id);
       if (!el) return;
       const top = el.getBoundingClientRect().top + window.scrollY - 100;
       const lenis = (window as Window & { vpScroll?: { scrollTo: (y: number, o?: object) => void } }).vpScroll;
       if (lenis) lenis.scrollTo(top, { duration: 1 });
       else window.scrollTo({ top, behavior: "smooth" });
-      setTimeout(() => el.querySelector<HTMLInputElement>("input[name=name]")?.focus({ preventScroll: true }), 900);
+      if (jump.id === "me-profile") setTimeout(() => el.querySelector<HTMLInputElement>("input[name=name]")?.focus({ preventScroll: true }), 900);
     }, 120);
     return () => clearTimeout(t);
-  }, [focusName]);
+  }, [jump]);
   const pet = avatarOf(user.avatar);
   const since = new Date(user.createdAt).toLocaleDateString(lang === "es" ? "es-PE" : "en-US", { month: "long", year: "numeric" });
   const first = user.name.trim().split(/\s+/)[0] ?? "";
@@ -142,6 +146,20 @@ export function AccountHome({ user, saved }: { user: Me; saved: Saved[] }) {
           <span>{user.noMembers ? t.news.lockTitle : m.memberNote}</span>
         </Reveal>
       </div>
+
+      {/* Invitación a ingresar con huella (desaparece cuando ya la activó) */}
+      {user.passkeys.length === 0 && (
+        <Reveal delay={0.1}>
+          <div className="me__promo">
+            <span className="me__promoicon"><Fingerprint /></span>
+            <div>
+              <b>{a.fpPromoTitle}</b>
+              <p>{a.fpPromoText}</p>
+            </div>
+            <button type="button" className="me__btn" onClick={goSecurity}>{a.fpPromoCta}</button>
+          </div>
+        </Reveal>
+      )}
 
       {/* Pestañas */}
       <div className="me__tabs" role="tablist">
@@ -365,7 +383,7 @@ function Security({ user }: { user: Me }) {
   };
 
   return (
-    <Card icon="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" title={m.secTitle} text={m.secText} wide tone={on ? "safe" : undefined}>
+    <Card id="me-security" icon="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" title={m.secTitle} text={m.secText} wide tone={on ? "safe" : undefined}>
       <div className="me__sec">
         <span className={`me__state ${on ? "is-on" : ""}`}>{on ? m.secOn : m.secOff}</span>
         {user.passkeys.length > 0 && (

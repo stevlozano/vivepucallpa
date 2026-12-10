@@ -133,6 +133,11 @@ export function pgStore(q: Query, initialData: () => Promise<Seed>, slugify: (s:
         : await q(`select data from accounts where email = $1`, [String(by.email ?? "").trim().toLowerCase()]);
       return (rows[0]?.data as Account | undefined) ?? null;
     },
+    async findAccountByPasskey(credId: string) {
+      await init();
+      const rows = await q(`select data from accounts where data->'passkeys' @> $1::jsonb limit 1`, [JSON.stringify([{ id: credId }])]);
+      return (rows[0]?.data as Account | undefined) ?? null;
+    },
     async createAccount(data: Omit<Account, "id" | "createdAt" | "status" | "saved">) {
       await init();
       const acc: Account = { ...data, email: data.email.trim().toLowerCase(), id: uuid(), status: "activa", saved: [], createdAt: now() };
