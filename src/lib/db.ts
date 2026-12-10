@@ -1,13 +1,17 @@
-// Almacén de datos de Vive Pucallpa (solo servidor).
-// - Con R2_DATA_BUCKET definido (producción / Vercel): guarda db.json en ese bucket PRIVADO de Cloudflare R2.
-// - Sin él (tu computadora): guarda en data/db.json.
+// Almacén de datos de Vive Pucallpa (solo servidor). Elige solo dónde guardar:
+// 1. DATABASE_URL (Neon / Postgres): tablas «items» y «accounts». Es lo recomendado en producción.
+//    La primera vez crea las tablas y trae los datos que hubiera en R2 o en data/db.json.
+// 2. R2_DATA_BUCKET: un db.json en un bucket PRIVADO de Cloudflare R2.
+// 3. Ninguno (tu computadora): data/db.json.
 // Todo el sitio pasa por list/get/save/remove, así que cambiar a una base de datos más adelante no toca nada más.
 
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
+import { neon } from "@neondatabase/serverless";
 import { r2 } from "./r2";
+import { pgStore } from "./store-pg";
 import type { Item, ResourceKey } from "./schema";
 import { slugify } from "./schema";
 
@@ -29,6 +33,13 @@ export type Account = {
 type DB = Record<ResourceKey, Item[]> & { cuentas: Account[] };
 
 const FILE = path.join(process.cwd(), "data", "db.json");
+
+const pg = process.env.DATABASE_URL
+  ? (() => {
+      const sql = neon(process.env.DATABASE_URL);
+      return pgStore((text, params) => sql.query(text, params ?? []) as Promise<Record<string, unknown>[]>, () => load(), (t) => slugify(t), () => randomUUID());
+    })()
+  : null;
 const now = () => new Date().toISOString();
 
 function seedItem(data: Record<string, string | boolean>): Item {
@@ -126,6 +137,7 @@ async function persist(db: DB) {
 
 /** Lista elementos. Por defecto solo los publicados (lo que ve el público). */
 export async function list(key: ResourceKey, opts: { all?: boolean; where?: Record<string, string> } = {}) {
+  if (pg) return pg.list(key, opts);
   const db = await load();
   return db[key]
     .filter((i) => opts.all || i.status === "publicado")
@@ -134,6 +146,7 @@ export async function list(key: ResourceKey, opts: { all?: boolean; where?: Reco
 }
 
 export async function get(key: ResourceKey, idOrSlug: string, opts: { all?: boolean } = {}) {
+  if (pg) return pg.get(key, idOrSlug, opts);
   const db = await load();
   const it = db[key].find((i) => i.id === idOrSlug || i.slug === idOrSlug);
   if (!it || (!opts.all && it.status !== "publicado")) return null;
@@ -142,6 +155,7 @@ export async function get(key: ResourceKey, idOrSlug: string, opts: { all?: bool
 
 /** Crea o actualiza. Garantiza un slug único dentro del recurso. */
 export async function save(key: ResourceKey, data: Record<string, string | boolean>, id?: string) {
+  if (pg) return pg.save(key, data, id);
   const db = await load();
   const t = now();
   const current = id ? db[key].find((i) => i.id === id) : undefined;
@@ -167,12 +181,14 @@ export async function save(key: ResourceKey, data: Record<string, string | boole
 }
 
 export async function remove(key: ResourceKey, id: string) {
+  if (pg) return pg.remove(key, id);
   const db = await load();
   db[key] = db[key].filter((i) => i.id !== id);
   await persist(db);
 }
 
 export async function counts() {
+  if (pg) return pg.counts();
   const db = await load();
   const by = (k: ResourceKey) => ({
     total: db[k].length,
@@ -192,14 +208,17 @@ export async function counts() {
 const clean = (email: string) => email.trim().toLowerCase();
 
 export async function listAccounts() {
+  if (pg) return pg.listAccounts();
   const db = await load();
   return [...db.cuentas].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 export async function findAccount(by: { id?: string; email?: string }) {
+  if (pg) return pg.findAccount(by);
   const db = await load();
   return db.cuentas.find((a) => (by.id ? a.id === by.id : a.email === clean(by.email ?? ""))) ?? null;
 }
 export async function createAccount(data: Omit<Account, "id" | "createdAt" | "status" | "saved" | "email"> & { email: string }) {
+  if (pg) return pg.createAccount(data);
   const db = await load();
   const email = clean(data.email);
   if (db.cuentas.some((a) => a.email === email)) return null;
@@ -209,6 +228,7 @@ export async function createAccount(data: Omit<Account, "id" | "createdAt" | "st
   return acc;
 }
 export async function updateAccount(id: string, patch: Partial<Account>) {
+  if (pg) return pg.updateAccount(id, patch);
   const db = await load();
   const i = db.cuentas.findIndex((a) => a.id === id);
   if (i < 0) return null;
@@ -217,6 +237,7 @@ export async function updateAccount(id: string, patch: Partial<Account>) {
   return db.cuentas[i];
 }
 export async function removeAccount(id: string) {
+  if (pg) return pg.removeAccount(id);
   const db = await load();
   db.cuentas = db.cuentas.filter((a) => a.id !== id);
   await persist(db);

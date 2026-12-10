@@ -20,7 +20,7 @@ Copia `.env.example` como `.env.local` y completa los valores (ese archivo nunca
 - **Panel `/devpucallpa`**: entra con `ADMIN_PASSWORD`; `SESSION_SECRET` firma la cookie de sesión. Desde ahí se crean, editan, publican, ocultan y eliminan marcas, lugares y eventos.
 - **Fotos propias**: el panel las sube directo a Cloudflare R2 con URLs firmadas (`R2_*`). Recuerda configurar el CORS del bucket (PUT desde tu dominio y `localhost`).
 - **Mapa**: usa teselas de OpenStreetMap en desarrollo. Para producción define `NEXT_PUBLIC_MAP_TILES` y `NEXT_PUBLIC_MAP_ATTR` con un proveedor con llave (MapTiler, Stadia…).
-- **Datos**: en tu computadora se guardan en `data/db.json` (no se sube). En Vercel se guardan en un bucket **privado** de R2 (`R2_DATA_BUCKET`), porque Vercel no conserva archivos escritos; la primera visita crea los datos iniciales.
+- **Datos**: con `DATABASE_URL` (Neon / Postgres) van a las tablas `items` y `accounts`, que se crean solas la primera vez trayendo lo que hubiera en R2 o en `data/db.json`. Sin ella, se usan un bucket **privado** de R2 (`R2_DATA_BUCKET`) o, en tu computadora, `data/db.json`.
 
 ## App instalable, cuentas y noticias
 
