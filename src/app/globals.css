@@ -1545,3 +1545,31 @@ html.vpa-lock, html.vpa-lock body { overflow: hidden; }
 /* Panel: avatar de cuenta */
 .vpa-avatar { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: color-mix(in oklab, var(--pri) 14%, var(--s)); color: var(--pri); font-family: var(--f-display); font-weight: 800; }
 .vsearch input { height: 48px; }
+
+/* =====================================================================
+   v8 · mosaico en celular y sin recuadros azules al tocar
+   ===================================================================== */
+
+/* Sin el destello azul al tocar en el celular ni el contorno al hacer clic.
+   Con teclado (Tab) se sigue viendo un anillo, en color de la marca, para no perder accesibilidad. */
+* { -webkit-tap-highlight-color: transparent; }
+:focus:not(:focus-visible) { outline: none; }
+:focus-visible { outline: 2px solid var(--achiote); outline-offset: 3px; }
+.vpa :focus-visible { outline-color: var(--pri); }
+button, a, summary, [role="button"] { -webkit-touch-callout: none; }
+
+/* Leyendas del mosaico: etiquetas de cristal, no burbujas */
+.mosaic__item figcaption { border-radius: 12px; max-width: calc(100% - 24px); padding: 6px 10px; line-height: 1.3; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+@media (max-width: 860px) {
+  .mosaic { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; gap: 10px; }
+  .mosaic__item { transform: none !important; }
+  .mosaic__item--1 { grid-column: 1 / -1; grid-row: span 2; }
+  .mosaic__item--2 { grid-row: span 1; }
+  .mosaic__item:not(.mosaic__item--1) figcaption { font-size: 11px; left: 8px; right: 8px; bottom: 8px; max-width: calc(100% - 16px); padding: 5px 8px; }
+}
+@media (max-width: 420px) {
+  .mosaic { grid-auto-rows: 130px; }
+}
+.mosaic__item figcaption { max-height: calc(2.6em + 12px); }
+@media (max-width: 860px) { .mosaic__item:not(.mosaic__item--1) figcaption { max-height: calc(2.6em + 10px); } }
