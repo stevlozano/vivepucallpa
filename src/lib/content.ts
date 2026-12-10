@@ -149,6 +149,7 @@ const es = {
     sample: "Ejemplo",
     open: "Abierto",
     english: "Atiende en inglés",
+    see: "Ver marca",
     whatsapp: "WhatsApp",
   },
   plans: {
@@ -391,6 +392,7 @@ const en: Dict = {
     sample: "Sample",
     open: "Open",
     english: "English spoken",
+    see: "View brand",
     whatsapp: "WhatsApp",
   },
   plans: {

@@ -191,6 +191,7 @@ export function BrandCard({ b, lang, t }: { b: Item; lang: "es" | "en"; t: Dict 
             {b.english && <span className="tag">EN · {t.directory.english}</span>}
             {b.verified && <span className="tag tag--sol">✓ {t.pages.verified}</span>}
           </div>
+          <span className="biz__more">{t.directory.see} <span aria-hidden>↗</span></span>
         </div>
       </Link>
     </motion.article>

@@ -35,7 +35,7 @@ export function NewsList({ items }: { items: Item[] }) {
             <Meta e={first} />
             <h2>{tr(first, "title", lang)}</h2>
             <p>{tr(first, "summary", lang)}</p>
-            <span className="news__go">{t.news.read} ↗</span>
+            <span className="news__go">{first.access === "miembros" ? <LockIcon /> : null}{t.news.read} ↗</span>
           </div>
         </Link>
       </Reveal>
@@ -47,6 +47,10 @@ export function NewsList({ items }: { items: Item[] }) {
               <Meta e={e} />
               <h3>{tr(e, "title", lang)}</h3>
               <p>{tr(e, "summary", lang)}</p>
+              <span className="news__more">
+                {e.access === "miembros" ? <LockIcon /> : null}
+                {t.news.read} <span aria-hidden>↗</span>
+              </span>
             </Link>
           </Reveal>
         ))}
@@ -54,6 +58,10 @@ export function NewsList({ items }: { items: Item[] }) {
     </section>
   );
 }
+
+const LockIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="4" y="11" width="16" height="10" rx="2.5" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+);
 
 function Meta({ e }: { e: Item }) {
   const { t, lang } = useLang();
