@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createAccount, findAccount, findAccountByPasskey, removeAccount, updateAccount } from "@/lib/db";
-import { clearShort, currentUser, endUserSession, hashPassword, readShort, setShort, startUserSession, verifyPassword } from "@/lib/users";
+import { clearShort, currentUser, endUserSession, forgetDevice, hashPassword, readShort, rememberDevice, setShort, startUserSession, verifyPassword } from "@/lib/users";
 import { authenticationOptions, checkAuthentication, checkRegistration, discoverableOptions, registrationOptions } from "@/lib/passkeys";
 import { AVATARS } from "@/lib/avatars";
 import type { AuthenticationResponseJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
@@ -32,6 +32,7 @@ export async function register(_: AuthState, fd: FormData): Promise<AuthState> {
   const acc = await createAccount({ name, email, pass: await hashPassword(password), country: str(fd, "country", 60), kind, lang: en ? "en" : "es" });
   if (!acc) return { error: en ? "There is already an account with that email. Sign in instead." : "Ya hay una cuenta con ese correo. Mejor ingresa." };
   await startUserSession(acc.id, acc.sv ?? 0);
+  await rememberDevice(acc);
   redirect(back(fd));
 }
 
@@ -48,6 +49,7 @@ export async function login(_: AuthState, fd: FormData): Promise<AuthState> {
   }
   await updateAccount(acc.id, { lastLogin: new Date().toISOString() });
   await startUserSession(acc.id, acc.sv ?? 0);
+  await rememberDevice(acc);
   redirect(back(fd));
 }
 
@@ -87,6 +89,7 @@ export async function updateProfile(_: SettingsState, fd: FormData): Promise<Set
     kind: fd.get("kind") === "residente" ? "residente" : "turista",
     lang: fd.get("lang") === "en" ? "en" : "es",
   });
+  await rememberDevice({ name, avatar: me.avatar });
   revalidatePath("/", "layout");
   return done();
 }
@@ -129,6 +132,7 @@ export async function deleteMyAccount(_: SettingsState, fd: FormData): Promise<S
   if (!(await checkPass(me.id, fd))) return { error: en ? "Your password is not correct." : "Tu contraseña no es correcta." };
   await removeAccount(me.id);
   await endUserSession();
+  await forgetDevice();
   redirect("/");
 }
 
@@ -156,6 +160,7 @@ export async function passkeyLoginVerify(response: AuthenticationResponseJSON, n
   await clearShort(TWO_STEP);
   await clearShort(CHALLENGE);
   await startUserSession(acc.id, acc.sv ?? 0);
+  await rememberDevice(acc);
   return { ok: true, next: safeNext(next) };
 }
 
@@ -178,6 +183,7 @@ export async function passkeyDirectVerify(response: AuthenticationResponseJSON, 
   await clearShort(CHALLENGE);
   await clearShort(TWO_STEP);
   await startUserSession(acc.id, acc.sv ?? 0);
+  await rememberDevice(acc);
   return { ok: true, next: safeNext(next) };
 }
 
@@ -221,6 +227,13 @@ export async function setAvatar(key: string) {
   const me = await currentUser();
   if (!me || !AVATARS.some((a) => a.key === key)) return { ok: false };
   await updateAccount(me.id, { avatar: key });
+  await rememberDevice({ name: me.name, avatar: key });
   revalidatePath("/", "layout");
   return { ok: true };
+}
+
+/** «¿No eres tú?»: este celular olvida a quién saludar y vuelve a mostrar «Únete». */
+export async function notMe() {
+  await forgetDevice();
+  revalidatePath("/", "layout");
 }

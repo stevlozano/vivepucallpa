@@ -95,3 +95,33 @@ export async function readShort(name: string): Promise<string | null> {
 export async function clearShort(name: string) {
   (await cookies()).delete(name);
 }
+
+/* ---------- «Este celular ya tiene cuenta» ---------- */
+// Solo el primer nombre y el animalito, para saludar y mostrar «Ingresar» en vez de «Únete».
+// No abre la sesión ni guarda nada secreto. Se queda aunque cierre sesión; se borra si elige «No soy yo».
+const KNOWN = "vp_known";
+export type Known = { name: string; avatar?: string };
+
+export async function rememberDevice(acc: { name: string; avatar?: string }) {
+  const v: Known = { name: acc.name.trim().split(/\s+/)[0]?.slice(0, 30) ?? "", avatar: acc.avatar };
+  (await cookies()).set(KNOWN, Buffer.from(JSON.stringify(v)).toString("base64url"), {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 400 * 86400,
+  });
+}
+export async function knownDevice(): Promise<Known | null> {
+  const raw = (await cookies()).get(KNOWN)?.value;
+  if (!raw) return null;
+  try {
+    const v = JSON.parse(Buffer.from(raw, "base64url").toString());
+    return typeof v?.name === "string" && v.name ? { name: v.name, avatar: typeof v.avatar === "string" ? v.avatar : undefined } : null;
+  } catch {
+    return null;
+  }
+}
+export async function forgetDevice() {
+  (await cookies()).delete(KNOWN);
+}

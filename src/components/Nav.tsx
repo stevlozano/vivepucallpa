@@ -13,9 +13,12 @@ import { ease } from "./Reveal";
 // Páginas sin foto de portada: ahí la barra empieza en su versión clara (texto oscuro).
 const noPhotoHero = ["/creditos"];
 
-export default function Nav({ user = null }: { user?: { name: string; avatar?: string } | null }) {
-  const pet = avatarOf(user?.avatar);
+export default function Nav({ user = null, known = null }: { user?: { name: string; avatar?: string } | null; known?: { name: string; avatar?: string } | null }) {
+  const pet = avatarOf(user?.avatar ?? known?.avatar);
   const { t, lang, setLang } = useLang();
+  // Con sesión: «Mi cuenta». Sin sesión pero este celular ya se registró: «Ingresar». Si no: «Únete».
+  const acctLabel = user ? t.account.nav : known ? t.account.signIn : t.account.join;
+  const acctHref = user ? "/cuenta" : known ? "/cuenta?tab=login" : "/cuenta";
   const path = usePathname();
   const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40 });
@@ -89,11 +92,11 @@ export default function Nav({ user = null }: { user?: { name: string; avatar?: s
         </nav>
         <div className="nav__right">
           <span className="nav__lang"><LangToggle id="bar" /></span>
-          <Link href="/cuenta" className={`nav__acct ${user ? "is-in" : ""}`} aria-label={user ? t.account.nav : t.account.join}>
-              <span className={`nav__avatar ${pet ? "nav__avatar--pet" : ""}`} style={pet ? { background: pet.bg } : undefined} aria-hidden>{pet ? pet.emoji : user ? user.name.trim()[0]?.toUpperCase() : (
+          <Link href={acctHref} className={`nav__acct ${user ? "is-in" : known ? "is-known" : ""}`} aria-label={acctLabel}>
+              <span className={`nav__avatar ${pet ? "nav__avatar--pet" : ""}`} style={pet ? { background: pet.bg } : undefined} aria-hidden>{pet ? pet.emoji : user ? user.name.trim()[0]?.toUpperCase() : known ? known.name[0]?.toUpperCase() : (
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
               )}</span>
-              <span className="nav__accttxt">{user ? t.account.nav : t.account.join}</span>
+              <span className="nav__accttxt">{acctLabel}</span>
             </Link>
           <span className="nav__cta">
             <Btn href="/empresas" variant="achiote">{t.nav.forBusiness}</Btn>
@@ -127,7 +130,7 @@ export default function Nav({ user = null }: { user?: { name: string; avatar?: s
             </nav>
             <motion.div className="menu__foot" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ delay: 0.5, duration: 0.5 }}>
               <LangToggle id="menu" />
-              <Btn href="/cuenta" variant="glass">{user ? t.account.nav : t.account.join}</Btn>
+              <Btn href={acctHref} variant="glass">{acctLabel}</Btn>
               <Btn href="/empresas" variant="achiote" arrow>{t.nav.forBusiness}</Btn>
             </motion.div>
           </motion.div>

@@ -4,13 +4,15 @@ import { useActionState, useEffect, useState, useTransition } from "react";
 import { browserSupportsWebAuthn, startAuthentication } from "@simplewebauthn/browser";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
+import { useRouter } from "next/navigation";
 import { useLang } from "./Providers";
+import { avatarOf } from "@/lib/avatars";
 import Reveal, { SplitTitle, ease } from "./Reveal";
-import { login, passkeyDirectOptions, passkeyDirectVerify, passkeyLoginOptions, passkeyLoginVerify, register, toggleSaved, type AuthState } from "@/app/cuenta-actions";
+import { notMe, login, passkeyDirectOptions, passkeyDirectVerify, passkeyLoginOptions, passkeyLoginVerify, register, toggleSaved, type AuthState } from "@/app/cuenta-actions";
 
 
 /* ---------- Ingresar / crear cuenta ---------- */
-export function AuthPanel({ next, initial = "register" }: { next: string; initial?: "login" | "register" }) {
+export function AuthPanel({ next, initial = "register", known = null }: { next: string; initial?: "login" | "register"; known?: { name: string; avatar?: string } | null }) {
   const { t, lang } = useLang();
   const a = t.account;
   const [tab, setTab] = useState(initial);
@@ -32,6 +34,7 @@ export function AuthPanel({ next, initial = "register" }: { next: string; initia
       </div>
 
       <Reveal delay={0.1}>
+        {known && <Welcome known={known} />}
         <div className="acc__card">
           <div className="acc__tabs" role="tablist">
             {(["register", "login"] as const).map((k) => (
@@ -79,6 +82,27 @@ export function AuthPanel({ next, initial = "register" }: { next: string; initia
         </div>
       </Reveal>
     </section>
+  );
+}
+
+/* ---------- «Hola de nuevo» en un celular que ya se registró ---------- */
+function Welcome({ known }: { known: { name: string; avatar?: string } }) {
+  const { t } = useLang();
+  const a = t.account;
+  const pet = avatarOf(known.avatar);
+  const [pending, start] = useTransition();
+  const router = useRouter();
+  return (
+    <div className="acc__hello">
+      <span className="acc__hellopet" style={pet ? { background: pet.bg } : undefined}>{pet?.emoji ?? known.name[0]?.toUpperCase()}</span>
+      <div>
+        <b>{a.welcomeBack}, {known.name}</b>
+        <p>{a.welcomeText}</p>
+      </div>
+      <button type="button" className="acc__notme" disabled={pending} onClick={() => start(async () => { await notMe(); router.refresh(); })}>
+        {a.notYou}
+      </button>
+    </div>
   );
 }
 

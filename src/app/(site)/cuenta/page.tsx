@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AuthPanel } from "@/components/Account";
 import { AccountHome } from "@/components/AccountHome";
 import { get } from "@/lib/db";
-import { currentUser } from "@/lib/users";
+import { currentUser, knownDevice } from "@/lib/users";
 import type { Item } from "@/lib/schema";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +12,12 @@ export default async function CuentaPage({ searchParams }: { searchParams: Promi
   const { next = "/cuenta", tab } = await searchParams;
   const me = await currentUser();
   const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/cuenta";
-  if (!me) return <main className="acc-page"><AuthPanel next={safeNext} initial={tab === "login" ? "login" : "register"} /></main>;
+  if (!me) {
+    // Si este celular ya se registró antes, se abre en «Ingresar» y saluda por su nombre.
+    const known = await knownDevice();
+    const initial = tab === "login" || (known && tab !== "register") ? "login" : "register";
+    return <main className="acc-page"><AuthPanel next={safeNext} initial={initial} known={known} /></main>;
+  }
 
   const saved = (
     await Promise.all(

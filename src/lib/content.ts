@@ -31,6 +31,10 @@ const es = {
   account: {
     nav: "Mi cuenta",
     join: "Únete",
+    signIn: "Ingresar",
+    welcomeBack: "Hola de nuevo",
+    welcomeText: "Este celular ya te conoce. Ingresa con tu huella o tu correo.",
+    notYou: "¿No eres tú?",
     kicker: "Tu cuenta",
     title: "Vive Pucallpa, a tu manera.",
     lead: "Una cuenta gratis para turistas y residentes: noticias completas, tu agenda de eventos y la ciudad en tu idioma.",
@@ -344,6 +348,10 @@ const en: Dict = {
   account: {
     nav: "My account",
     join: "Join",
+    signIn: "Sign in",
+    welcomeBack: "Welcome back",
+    welcomeText: "This device already knows you. Sign in with your fingerprint or email.",
+    notYou: "Not you?",
     kicker: "Your account",
     title: "Pucallpa, your way.",
     lead: "A free account for visitors and residents: full news, your events agenda and the city in your language.",
